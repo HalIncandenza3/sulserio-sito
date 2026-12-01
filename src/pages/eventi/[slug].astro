@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { getCollection, render } from 'astro:content';
+import { SITE } from '../../config';
+
+export async function getStaticPaths() {
+  return (await getCollection('eventi')).map((e) => ({ params: { slug: e.id }, props: { e } }));
+}
+const { e } = Astro.props;
+const d = e.data;
+const { Content } = await render(e);
+const portfolio = await getCollection('startup');
+const inPortfolio = new Map(portfolio.map((s) => [s.data.nome, s.id]));
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Event', name: d.titolo, description: d.sottotitolo,
+  ...(d.data ? { startDate: d.data.toISOString().slice(0, 10) } : {}),
+  eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: d.luogo, address: d.luogo },
+  organizer: { '@type': 'Organization', name: SITE.nome, url: SITE.url },
+};
+---
+<Base title={d.titolo} description={`${d.titolo}: ${d.sottotitolo ?? ''} ${d.luogo}.`} schema={d.data ? schema : undefined}>
+  <section class="phero event-hero">
+    <div class="wrap">
+      <ol class="crumbs" aria-label="Percorso"><li><a href="/">Home</a></li><li><a href="/eventi/">Eventi</a></li><li><span aria-current="page">{d.titolo}</span></li></ol>
+      <span class="pill" style={d.stato === 'concluso' ? 'background:rgba(255,255,255,.14);color:#fff' : 'background:var(--arancio);color:var(--blu-900)'}>{d.stato === 'concluso' ? 'Evento concluso' : 'In programma'}</span>
+      <h1 style="margin-top:18px">{d.titolo}</h1>
+      {d.sottotitolo && <p class="lead">{d.sottotitolo}</p>}
+      <p style="display:flex;gap:18px;flex-wrap:wrap;color:var(--blu-100);margin:0"><span style="display:inline-flex;gap:8px;align-items:center"><Icon name="calendar" class="inline-ic" /> {d.periodo}</span><span style="display:inline-flex;gap:8px;align-items:center"><Icon name="pin" class="inline-ic" /> {d.luogo}</span></p>
+      {d.numeri.length > 0 && <div class="figures__in">{d.numeri.map((n) => <div class="figure"><b class="num">{n.valore}</b><span>{n.etichetta}</span></div>)}</div>}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div><span class="kicker">Il resoconto</span><h2>Com'è andata</h2></div>
+      <div class="prose"><Content /></div>
+    </div>
+  </section>
+
+  {d.podio.length > 0 && (
+    <section class="band band--tint" aria-labelledby="podio-t">
+      <div class="wrap">
+        <div class="sec-head"><div><span class="kicker">Il podio</span><h2 id="podio-t">Le startup premiate</h2></div></div>
+        <div class="podium">
+          {d.podio.sort((a, b) => a.posizione - b.posizione).map((p) => (
+            <div><b class="num">{p.posizione}ª</b><h3>{inPortfolio.has(p.nome) ? <a href={`/portfolio/${inPortfolio.get(p.nome)}/`}>{p.nome}</a> : p.nome}</h3><p>{p.nota}</p></div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {d.partecipanti.length > 0 && (
+    <section class="band" aria-labelledby="part-t">
+      <div class="wrap">
+        <div class="sec-head"><div><span class="kicker">Le startup in gara</span><h2 id="part-t">{d.partecipanti.length} progetti selezionati da SulSerio</h2></div></div>
+        <ul class="tags">{d.partecipanti.sort((a, b) => a.localeCompare(b, 'it')).map((p) => <li class="chip">{p}</li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  <section class="band band--blu">
+    <div class="wrap split">
+      <div><h2>La prossima edizione</h2></div>
+      <div>
+        <p class="lead">Le startup vengono selezionate attraverso la prevalutazione online. Gli investitori registrati ricevono l'Investment Book prima della giornata.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={d.cta?.href ?? '/prevalutazione/#startup'}>{d.cta?.label ?? 'Candida la tua startup'} <Icon name="arrow" /></a>
+          <a class="btn btn--ghost" href="/investitori/#registrazione">Partecipa come investitore</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

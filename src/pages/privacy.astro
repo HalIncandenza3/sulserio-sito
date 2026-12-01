@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE, PREVIEW } from '../config';
+---
+<Base title="Privacy e cookie" description="Informativa sul trattamento dei dati personali e sui cookie del sito di SulSerio Farm.">
+  <PageHero title="Privacy e cookie" lead="Informativa ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR)." crumbs={[{ label: 'Privacy' }]} />
+  <section class="band">
+    <div class="wrap">
+      <div class="prose">
+        {PREVIEW && <p class="note">Testo base da far validare al consulente privacy prima della pubblicazione.</p>}
+        <h2>Titolare del trattamento</h2>
+        <p>{SITE.ragioneSociale}{SITE.piva && `, P.IVA ${SITE.piva}`}, con sede in Via Libertà 29, Seriate (BG). Contatto: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+        <h2>Dati trattati e finalità</h2>
+        <p>Trattiamo i dati che ci fornisci tramite i moduli del sito — contatti, prevalutazione online, registrazione investitori — e i dati tecnici strettamente necessari al funzionamento del sito.</p>
+        <ul>
+          <li><strong>Rispondere alle richieste</strong> e valutare i progetti inviati con la prevalutazione. Base giuridica: esecuzione di misure precontrattuali su tua richiesta (art. 6.1.b GDPR).</li>
+          <li><strong>Inviare l'Investment Book</strong> e gli aggiornamenti per investitori. Base giuridica: consenso (art. 6.1.a GDPR), revocabile in ogni momento.</li>
+          <li><strong>Adempiere a obblighi di legge</strong> e tutelare i diritti del Titolare. Base giuridica: art. 6.1.c e 6.1.f GDPR.</li>
+        </ul>
+        <p>Le informazioni sui progetti inviati con la prevalutazione sono trattate in modo riservato e lette solo dai soci e dai collaboratori di SulSerio coinvolti nella valutazione.</p>
+
+        <h2>Conservazione</h2>
+        <p>I dati delle richieste che non danno luogo a un rapporto sono conservati per un massimo di 24 mesi. I dati per l'invio dell'Investment Book sono conservati fino alla revoca del consenso.</p>
+
+        <h2>Destinatari</h2>
+        <p>I dati possono essere trattati da fornitori che gestiscono per nostro conto hosting e posta elettronica, nominati responsabili del trattamento. Non sono diffusi né ceduti a terzi per finalità commerciali. Non sono previsti trasferimenti verso Paesi privi di una decisione di adeguatezza.</p>
+
+        <h2>I tuoi diritti</h2>
+        <p>Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità dei dati e opporti al trattamento (artt. 15–22 GDPR) scrivendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Hai inoltre diritto di proporre reclamo al Garante per la protezione dei dati personali.</p>
+
+        <h2 id="cookie">Cookie</h2>
+        <p>Il sito utilizza solo cookie e strumenti tecnici necessari al funzionamento. Non utilizza cookie di profilazione né strumenti di analisi di terze parti. I caratteri tipografici sono ospitati sul nostro server e le mappe sono raggiungibili tramite link esterni: nessun dato viene inviato a terzi durante la navigazione.</p>
+      </div>
+    </div>
+  </section>
+</Base>

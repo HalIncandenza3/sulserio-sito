@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+
+const situazioni = [
+  { icon: 'handshake', t: "Cessione d'azienda", d: "Preparare l'azienda alla vendita, valorizzarla e trovare l'acquirente giusto, anche tra imprese della rete." },
+  { icon: 'users', t: 'Passaggio generazionale', d: "Quando in famiglia non c'è un successore, o va preparato: governance, ruoli, tempi e capitale." },
+  { icon: 'network', t: 'Ricerca di soci e partner', d: 'Partner industriali o finanziari per crescere, entrare in nuovi mercati o rafforzare il capitale.' },
+  { icon: 'rocket', t: 'Innovazione con le startup', d: 'Startup selezionate come fornitori, partner o acquisizioni: innovazione senza ripartire da zero.' },
+  { icon: 'globe', t: 'Internazionalizzazione', d: 'Un unico punto di accesso per aspetti legali, fiscali, bancari e di traduzione.' },
+  { icon: 'coins', t: 'Finanza per la crescita', d: 'Credito, finanza agevolata, bandi pubblici e credito commerciale a tasso zero con Circuito Linx.' },
+];
+const faq = [
+  { q: 'Che tipo di PMI seguite?', a: 'Soprattutto imprese con alcuni anni di attività che vogliono innovare in un mercato esistente, cambiare assetto proprietario o trovare nuovi partner.' },
+  { q: 'La prima valutazione è a pagamento?', a: 'No. La prevalutazione online e il primo confronto con un socio sono gratuiti.' },
+  { q: 'Le informazioni restano riservate?', a: 'Sì. Le schede sono lette solo dai soci di SulSerio e non vengono condivise senza il tuo consenso.' },
+];
+const schema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base title="PMI in transizione: cessione e passaggio generazionale" description="Advisory per PMI in transizione: cessione d'azienda, passaggio generazionale, ricerca di soci e partner, innovazione con startup. SulSerio Farm, Seriate (Bergamo)." schema={schema}>
+  <PageHero title="PMI in transizione: cambiare passo senza perdere valore" lead="Cessione, passaggio generazionale, nuovi soci. E l'incontro con le startup che possono portare innovazione dove il mercato c'è già." crumbs={[{ label: 'Servizi' }, { label: 'PMI in transizione' }]}>
+    <div class="btn-row" style="margin-top:28px"><a class="btn btn--primary" href="/prevalutazione/#pmi">Prevalutazione PMI <Icon name="arrow" /></a></div>
+  </PageHero>
+
+  <section class="band" aria-labelledby="sit-t">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="kicker">Le situazioni che seguiamo</span><h2 id="sit-t">Ogni transizione ha un punto di partenza diverso</h2></div></div>
+      <div class="g3">
+        {situazioni.map((s) => <div class="card"><div class="card__icon"><Icon name={s.icon} /></div><h3>{s.t}</h3><p class="muted">{s.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--blu" aria-labelledby="inc-t">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">Contaminazione PMI–startup</span>
+        <h2 id="inc-t">Il know-how delle PMI, l'energia delle startup</h2>
+      </div>
+      <div>
+        <p class="lead">Molte PMI hanno competenze, clienti e reputazione costruiti in decenni, ma non sempre un successore o gli strumenti per innovare. Molte startup hanno l'innovazione, ma non il mercato.</p>
+        <ul class="ticks">
+          <li>Startup come fornitori o partner tecnologici di PMI consolidate</li>
+          <li>Acquisizione o ingresso nel capitale di una startup da parte di una PMI</li>
+          <li>Trasferimento di know-how dove manca la continuità familiare</li>
+          <li>Progetti congiunti per partecipare a bandi e programmi di finanza agevolata</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="come-t">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="kicker">Come lavoriamo</span><h2 id="come-t">Dal check-up al piano operativo</h2></div></div>
+      <ol class="percorso percorso--5">
+        <li><h3>Prevalutazione</h3><p>Una scheda online su azienda, esigenza e tempi.</p></li>
+        <li><h3>Check-up</h3><p>Primo confronto gratuito con un socio di SulSerio.</p></li>
+        <li><h3>Piano</h3><p>Opzioni, valori, tempi e controparti possibili.</p></li>
+        <li><h3>Rete</h3><p>Acquirenti, partner, startup e finanziatori dalla nostra rete.</p></li>
+        <li><h3>Chiusura</h3><p>Accompagnamento fino all'operazione con i professionisti dedicati.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band--tint" aria-labelledby="faq-t">
+    <div class="wrap split">
+      <div><span class="kicker">Domande frequenti</span><h2 id="faq-t">In breve</h2></div>
+      <div class="faq">{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </div>
+  </section>
+
+  <CtaFinal />
+</Base>

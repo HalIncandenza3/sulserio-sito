@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { getCollection } from 'astro:content';
+
+const ev = await getCollection('eventi');
+const prossimi = ev.filter((e) => e.data.stato === 'in-programma');
+const passati = ev.filter((e) => e.data.stato === 'concluso');
+---
+<Base title="Eventi e MondoInnovazione" description="Gli eventi di SulSerio Farm: MondoInnovazione, la giornata in cui startup innovative selezionate incontrano investitori, business angel e imprese.">
+  <PageHero title="Eventi" lead="Ogni evento ha una pagina prima e dopo: chi partecipa, cosa è successo, cosa ne è nato." crumbs={[{ label: 'Eventi' }]} />
+
+  <section class="band" aria-labelledby="pros-t">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="kicker">In programma</span><h2 id="pros-t">Prossimi appuntamenti</h2></div></div>
+      {prossimi.length ? (
+        <div class="g2">{prossimi.map((e) => (
+          <a class="card card--link" href={`/eventi/${e.id}/`}><span class="kicker">{e.data.periodo} · {e.data.luogo}</span><h3>{e.data.titolo}</h3><p class="muted">{e.data.sottotitolo}</p><span class="arrow-link">Dettagli <Icon name="arrow" /></span></a>
+        ))}</div>
+      ) : (
+        <div class="empty">
+          <p style="margin:0 0 14px">La prossima edizione di MondoInnovazione è in preparazione. Le startup vengono selezionate tramite la prevalutazione.</p>
+          <div class="btn-row" style="justify-content:center"><a class="btn btn--primary" href="/prevalutazione/#startup">Candida la tua startup</a><a class="btn btn--ghost" href="/investitori/#registrazione">Partecipa come investitore</a></div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="band band--tint" aria-labelledby="pas-t">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="kicker">Archivio</span><h2 id="pas-t">Edizioni passate</h2></div></div>
+      <div class="g2">{passati.map((e) => (
+        <a class="card card--link" href={`/eventi/${e.id}/`}>
+          <span class="kicker">{e.data.periodo}</span>
+          <h3>{e.data.titolo}</h3>
+          <p class="muted">{e.data.luogo}</p>
+          <div style="display:flex;gap:28px;flex-wrap:wrap;margin:8px 0">{e.data.numeri.slice(0, 3).map((n) => <div><b class="num" style="display:block;font-size:34px;color:var(--blu);line-height:1">{n.valore}</b><span class="small muted">{n.etichetta}</span></div>)}</div>
+          <span class="arrow-link">Com'è andata <Icon name="arrow" /></span>
+        </a>
+      ))}</div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+
+const servizi = [
+  { icon: 'doc', t: 'Business plan e prevalutazione', d: 'Numeri, modello di business e fabbisogno finanziario messi in ordine prima di parlare con gli investitori.' },
+  { icon: 'building', t: 'Costituzione e sede', d: 'Costituzione come startup innovativa, domiciliazione e segreteria nelle sedi di Seriate, Albiate e Milano.' },
+  { icon: 'coins', t: 'Fundraising', d: 'Equity da business angel e investitori, debito, finanza agevolata ed equity crowdfunding con Entera.' },
+  { icon: 'equity', t: "Ingresso dell'incubatore nel capitale", d: 'Per i progetti selezionati SulSerio investe direttamente: interessi allineati fin dal primo giorno.' },
+  { icon: 'zero', t: 'Credito a tasso zero', d: 'Accesso alla rete Circuito Linx per acquistare beni e servizi dalle imprese del circuito.' },
+  { icon: 'megaphone', t: 'Visibilità e lancio', d: 'MondoInnovazione, Investment Book, pagina media e launching kit con sito e scheda investitori.' },
+];
+const fasi = [
+  { t: 'Validazione', d: "Verifichiamo problema, mercato e team. Se l'idea non regge, lo diciamo subito." },
+  { t: 'Costituzione', d: 'Società, patti, governance e iscrizione come startup innovativa.' },
+  { t: 'Incubazione', d: 'Spazi, servizi, mentor e accesso alla rete di imprese.' },
+  { t: 'Fundraising', d: 'Round con investitori, MondoInnovazione, campagne su Entera, bandi.' },
+  { t: 'Mercato', d: 'Launching kit, primi clienti dalla rete, ingresso nel track record.' },
+];
+const criteri = [
+  { t: 'Team', d: 'Competenze complementari, esperienza professionale, impegno sul progetto.' },
+  { t: 'Domanda reale', d: 'Un problema concreto per clienti che esistono già. Non inseguiamo unicorni.' },
+  { t: 'Validazione', d: 'Prototipi, pilot, lettere di intenti, primi ricavi: le prove contano.' },
+  { t: 'Innovazione', d: 'Contenuto tecnologico, ricerca e sviluppo, proprietà intellettuale.' },
+  { t: 'Piano finanziario', d: 'Fabbisogno coerente con obiettivi e tempi, uso dei fondi chiaro.' },
+  { t: 'Apertura al capitale', d: "Disponibilità a far entrare investitori e, se serve, l'incubatore." },
+];
+const faq = [
+  { q: 'Quanto costa la prevalutazione?', a: 'Niente. La prevalutazione online è gratuita: un socio di SulSerio legge la scheda e ti risponde.' },
+  { q: 'Devo avere già una società?', a: "No. Seguiamo anche progetti da costituire: la costituzione come startup innovativa fa parte del percorso." },
+  { q: "SulSerio entra sempre nel capitale?", a: "No. L'ingresso dell'incubatore nel capitale è una possibilità riservata ai progetti in cui crediamo, da concordare caso per caso." },
+  { q: 'Lavorate solo in Lombardia?', a: 'Le sedi sono a Seriate, Albiate e Milano, ma seguiamo progetti in tutto il Nord Italia.' },
+  { q: 'Ci sono settori esclusi?', a: 'No. Valutiamo progetti di ogni settore; conta la solidità del team e della domanda di mercato.' },
+];
+const schema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base title="Incubatore per startup innovative" description="Percorso di incubazione per startup innovative: validazione, costituzione, fundraising ed equity. Incubatore certificato MIMIT a Seriate (Bergamo), attivo in tutto il Nord Italia." schema={schema}>
+  <PageHero title="Startup innovative: dalla validazione al round" lead="Per founder con esperienza e progetti solidi. Ti accompagniamo dalla verifica dell'idea alla costituzione, fino alla raccolta di capitali — e, se il progetto lo merita, investiamo anche noi." crumbs={[{ label: 'Servizi' }, { label: 'Startup innovative' }]}>
+    <div class="btn-row" style="margin-top:28px"><a class="btn btn--primary" href="/prevalutazione/#startup">Avvia la prevalutazione <Icon name="arrow" /></a></div>
+  </PageHero>
+
+  <section class="band" aria-labelledby="serv-t">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="kicker">Cosa offriamo</span><h2 id="serv-t">Tutto quello che serve per arrivare al capitale</h2></div></div>
+      <div class="g3">
+        {servizi.map((s) => <div class="card"><div class="card__icon"><Icon name={s.icon} /></div><h3>{s.t}</h3><p class="muted">{s.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--tint" aria-labelledby="fasi-t">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="kicker">Il percorso</span><h2 id="fasi-t">Cinque fasi, un solo obiettivo: un'impresa finanziata</h2></div></div>
+      <ol class="percorso percorso--5">
+        {fasi.map((f) => <li><h3>{f.t}</h3><p>{f.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="crit-t">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">Selezione</span>
+        <h2 id="crit-t">Cosa valutiamo</h2>
+        <p class="lead">La selezione è rigorosa per una ragione semplice: il tempo dei soci va ai progetti che possono arrivare a un round. Questi sono i criteri, in chiaro.</p>
+        <a class="btn btn--blu" href="/prevalutazione/#startup">Mettiti alla prova <Icon name="arrow" /></a>
+      </div>
+      <div class="pos" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+        {criteri.map((c) => <div class="pos__item"><Icon name="check" /><div><h3>{c.t}</h3><p>{c.d}</p></div></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--tint" aria-labelledby="faq-t">
+    <div class="wrap split">
+      <div><span class="kicker">Domande frequenti</span><h2 id="faq-t">Prima di iniziare</h2></div>
+      <div class="faq">
+        {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <CtaFinal />
+</Base>

@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { getCollection } from 'astro:content';
+import { SITE, PREVIEW } from '../config';
+
+const book = (await getCollection('startup')).filter((s) => s.data.stato === 'in-raccolta');
+const perche = [
+  { icon: 'filter', t: 'Progetti già selezionati', d: 'Arrivano a te solo startup passate dalla prevalutazione e dal confronto con i soci.' },
+  { icon: 'equity', t: "L'incubatore investe con te", d: 'Quando ci crediamo entriamo nel capitale: rischio condiviso, interessi allineati.' },
+  { icon: 'doc', t: 'Schede ordinate e comparabili', d: 'Progetto, team, stadio, fabbisogno e condizioni nello stesso formato per ogni startup.' },
+  { icon: 'seal', t: 'Struttura certificata MIMIT', d: 'Un incubatore con requisiti verificati, che segue le startup anche dopo il round.' },
+  { icon: 'calendar', t: 'MondoInnovazione', d: "Un appuntamento dal vivo per incontrare i founder, prima e dopo l'evento con l'Investment Book." },
+  { icon: 'coins', t: 'Agevolazioni fiscali', d: 'Gli investimenti in startup innovative possono accedere agli incentivi previsti dalla normativa vigente.' },
+];
+const settori = ['Tecnologia e software', 'Industria e manifattura', 'Retail e consumo', 'Salute e life science', 'Energia e ambiente', 'Cultura e turismo', 'Fintech', 'Tutti i settori'];
+---
+<Base title="Investire in startup: area investitori" description="Business angel, family office e imprese: ricevi l'Investment Book di SulSerio Farm con le startup innovative in raccolta, selezionate da un incubatore certificato MIMIT.">
+  <PageHero title="Investire in startup selezionate, tutto l'anno" lead="L'incontro tra startup e capitali non deve dipendere da poche giornate l'anno. Registrati per ricevere l'Investment Book: le startup in raccolta, con schede complete e confrontabili." crumbs={[{ label: 'Investitori' }]}>
+    <div class="btn-row" style="margin-top:28px"><a class="btn btn--primary" href="#registrazione">Registrati come investitore <Icon name="arrow" /></a><a class="btn btn--ghost" href="/portfolio/#investment-book">Vedi le startup in raccolta</a></div>
+  </PageHero>
+
+  <section class="band" aria-labelledby="perche-t">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="kicker">Perché con SulSerio</span><h2 id="perche-t">Meno rumore, più progetti che meritano</h2></div></div>
+      <div class="g3">{perche.map((p) => <div class="card"><div class="card__icon"><Icon name={p.icon} /></div><h3>{p.t}</h3><p class="muted">{p.d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="band band--tint" aria-labelledby="come-t">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="kicker">Come funziona</span><h2 id="come-t">Quattro passi, nessun impegno fino all'ultimo</h2></div></div>
+      <ol class="percorso percorso--4">
+        <li><h3>Registrazione</h3><p>Profilo, ticket indicativo e settori di interesse.</p></li>
+        <li><h3>Investment Book</h3><p>Ricevi le schede delle startup in raccolta, appena pubblicate.</p></li>
+        <li><h3>Approfondimento</h3><p>Documenti, incontri con i founder e con i soci di SulSerio.</p></li>
+        <li><h3>Investimento</h3><p>Sempre tramite canali autorizzati o direttamente con la società.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="registrazione" aria-labelledby="reg-t">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">Registrazione</span>
+        <h2 id="reg-t">Ricevi l'Investment Book</h2>
+        <p class="lead">Ti scriviamo solo quando c'è una nuova startup in raccolta o un evento per investitori.</p>
+        <p class="note">Le informazioni pubblicate hanno carattere informativo e non costituiscono offerta al pubblico di prodotti finanziari né sollecitazione all'investimento. Gli investimenti in startup comportano rischi elevati, inclusa la perdita del capitale.</p>
+      </div>
+      <div class="panel">
+        <form class="form" data-form="investitore" novalidate>
+          <div class="form-row">
+            <div class="field"><label for="i-nome">Nome e cognome</label><input id="i-nome" name="nome" type="text" autocomplete="name" required /><span class="err">Inserisci nome e cognome.</span></div>
+            <div class="field"><label for="i-email">Email</label><input id="i-email" name="email" type="email" autocomplete="email" required /><span class="err">Inserisci un indirizzo email valido.</span></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="i-tel">Telefono <span class="hint">facoltativo</span></label><input id="i-tel" name="telefono" type="tel" autocomplete="tel" /></div>
+            <div class="field"><label for="i-org">Società o veicolo <span class="hint">facoltativo</span></label><input id="i-org" name="societa" type="text" autocomplete="organization" /></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="i-prof">Profilo</label>
+              <select id="i-prof" name="profilo" required>
+                <option value="">Seleziona</option><option>Business angel</option><option>Investitore privato</option><option>Family office</option><option>Venture capital / fondo</option><option>Impresa (corporate)</option><option>Altro</option>
+              </select><span class="err">Seleziona un profilo.</span></div>
+            <div class="field"><label for="i-ticket">Ticket indicativo</label>
+              <select id="i-ticket" name="ticket" required>
+                <option value="">Seleziona</option><option>Fino a 10.000 €</option><option>10.000 – 50.000 €</option><option>50.000 – 250.000 €</option><option>Oltre 250.000 €</option>
+              </select><span class="err">Seleziona un ticket indicativo.</span></div>
+          </div>
+          <fieldset class="field"><legend>Settori di interesse</legend>
+            <div class="opts">{settori.map((s) => <label class="opt"><input type="checkbox" name="settori" value={s} /><span>{s}</span></label>)}</div>
+          </fieldset>
+          {book.length > 0 && (
+            <fieldset class="field"><legend>Startup su cui vuoi la scheda completa <span class="hint">facoltativo</span></legend>
+              <div class="opts">{book.map((s) => <label class="opt"><input type="checkbox" name="startup" value={s.data.nome} /><span>{s.data.nome}</span></label>)}</div>
+            </fieldset>
+          )}
+          <div class="field"><label for="i-msg">Note <span class="hint">facoltativo</span></label><textarea id="i-msg" name="messaggio" rows="3"></textarea></div>
+          <div class="hp" aria-hidden="true"><label>Lascia vuoto <input type="text" name="sito_web" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="field"><label class="consent"><input type="checkbox" name="privacy" value="si" required /><span>Ho letto l'<a href="/privacy/" target="_blank">informativa privacy</a> e acconsento al trattamento dei dati per ricevere l'Investment Book.</span></label><span class="err">Il consenso è necessario per procedere.</span></div>
+          <div class="form-msg" role="status" aria-live="polite"></div>
+          <div><button class="btn btn--primary" type="submit">Invia la registrazione <Icon name="arrow" /></button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <script is:inline src="/js/forms.js" data-endpoint={SITE.formEndpoint} data-preview={PREVIEW ? '1' : '0'}></script>
+</Base>

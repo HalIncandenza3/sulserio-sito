@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+
+const kit = [
+  { icon: 'globe', t: 'Sito della startup', d: 'Un sito essenziale e curato: proposta di valore, prodotto, team, contatti. Pronto per essere trovato.' },
+  { icon: 'doc', t: 'Scheda per investitori', d: "La scheda nel formato dell'Investment Book: progetto, team, stadio, cosa cerca. Pubblicata nel portfolio SulSerio." },
+  { icon: 'megaphone', t: 'Annuncio di lancio', d: 'Comunicato e contenuti per LinkedIn, rilanciati dai canali di SulSerio e dalla pagina media.' },
+  { icon: 'seal', t: 'Marchio "Incubata da SulSerio"', d: "Il segno di riconoscimento dell'incubatore certificato, da usare su sito, pitch deck e materiali." },
+];
+const settimana = [
+  { g: 'Giorni 1–2', t: 'Contenuti', d: 'Intervista ai founder, testi, dati per la scheda.' },
+  { g: 'Giorni 3–4', t: 'Design', d: 'Identità coerente, pagine e scheda impaginate.' },
+  { g: 'Giorno 5', t: 'Revisione', d: 'Correzioni con i founder e con i soci.' },
+  { g: 'Giorni 6–7', t: 'Online', d: 'Pubblicazione, dominio, annuncio di lancio.' },
+];
+---
+<Base title="Launching kit per le startup incubate" description="Il launching kit di SulSerio Farm: ogni startup costituita con l'incubatore esce sul mercato con sito e scheda per investitori pronti in una settimana.">
+  <PageHero title="Launching kit: sul mercato in una settimana" lead="Ogni startup costituita con SulSerio esce sul mercato con il proprio sito e la propria scheda per investitori. Un servizio incluso nel percorso di incubazione." crumbs={[{ label: 'Servizi' }, { label: 'Launching kit' }]} />
+
+  <section class="band" aria-labelledby="kit-t">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">Cosa contiene</span>
+        <h2 id="kit-t">Quattro strumenti, un'unica uscita</h2>
+        <div class="g2" style="grid-template-columns:minmax(0,1fr);margin-top:24px">
+          {kit.map((k) => <div class="pos__item" style="border-bottom:1px solid var(--line);padding:20px 0"><Icon name={k.icon} /><div><h3>{k.t}</h3><p>{k.d}</p></div></div>)}
+        </div>
+      </div>
+      <div class="browser" aria-label="Esempio di sito realizzato con il launching kit" role="img">
+        <div class="browser__bar"><i></i><i></i><i></i><span>latuastartup.it</span></div>
+        <div class="browser__page">
+          <div class="mini-hero">
+            <b>Nome Startup</b>
+            <p>La proposta di valore in una riga, chiara per clienti e investitori.</p>
+            <em>Incubata da SulSerio Farm · Incubatore certificato</em>
+          </div>
+          <div class="mini-rows"><div></div><div></div><div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--tint" aria-labelledby="sett-t">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="kicker">I tempi</span><h2 id="sett-t">Sette giorni dalla costituzione al lancio</h2></div></div>
+      <ol class="week">{settimana.map((s) => <li><b>{s.g}</b><h3 style="font-size:20px">{s.t}</h3><p class="muted small" style="margin:0">{s.d}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="band band--blu" aria-labelledby="perche-t">
+    <div class="wrap split">
+      <div><h2 id="perche-t">Perché lo facciamo</h2></div>
+      <div>
+        <p class="lead">Una startup senza sito e senza una scheda chiara perde investitori e clienti prima ancora di incontrarli. Con il launching kit ogni lancio è curato e riconoscibile — e porta con sé il nome di SulSerio.</p>
+        <a class="btn btn--primary" href="/prevalutazione/#startup">Inizia il percorso <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,47 @@
+# Pubblica l'anteprima del sito su GitHub Pages a ogni modifica salvata su main.
+# Usa la build di anteprima (link relativi, invii dei moduli simulati): GitHub Pages non esegue PHP.
+name: Anteprima su GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:preview
+      - name: Adatta a GitHub Pages
+        run: |
+          rm -rf dist-preview/api dist-preview/.htaccess
+          find dist-preview -name '*.html' -exec sed -i 's#<head>#<head><meta name="robots" content="noindex, nofollow">#' {} +
+          touch dist-preview/.nojekyll
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist-preview
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

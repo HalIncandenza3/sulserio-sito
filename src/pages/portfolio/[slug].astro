@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import StartupCard from '../../components/StartupCard.astro';
+import { getCollection, render } from 'astro:content';
+import { STATI, PREVIEW } from '../../config';
+
+export async function getStaticPaths() {
+  const all = await getCollection('startup');
+  return all.map((s) => ({ params: { slug: s.id }, props: { s, altre: all.filter((x) => x.id !== s.id).sort((a, b) => a.data.ordine - b.data.ordine).slice(0, 3) } }));
+}
+const { s, altre } = Astro.props;
+const d = s.data;
+const { Content } = await render(s);
+const fatti = [
+  ['Settore', d.settore],
+  ['Stato', STATI[d.stato]],
+  ['In SulSerio dal', d.anno?.toString()],
+  ['Stadio', d.stadio],
+  ['Cosa cerca', d.cercano],
+  ['Sede', d.sede],
+  ['Round', d.round ? `${d.round.importo}${d.round.quota ? ` per il ${d.round.quota}` : ''}${d.round.data ? ` · ${d.round.data}` : ''}` : undefined],
+].filter((f) => f[1]);
+const schema = { '@context': 'https://schema.org', '@type': 'Organization', name: d.nome, description: d.sintesi, ...(d.sito ? { url: d.sito } : {}) };
+---
+<Base title={`${d.nome} · ${d.stato === 'in-raccolta' ? 'Investment Book' : 'Portfolio'}`} description={`${d.nome}: ${d.sintesi}`} schema={schema}>
+  <PageHero title={d.nome} lead={d.sintesi} crumbs={[{ label: 'Portfolio', href: '/portfolio/' }, { label: d.nome }]}>
+    <div class="btn-row" style="margin-top:22px;align-items:center">
+      <span class={`pill pill--${d.stato}`} style={d.stato === 'incubata' ? 'background:#fff' : ''}>{STATI[d.stato]}</span>
+      <span style="color:var(--blu-100);font-size:15px">{d.settore}</span>
+    </div>
+  </PageHero>
+
+  <section class="band">
+    <div class="wrap split split--rev">
+      <div>
+        {PREVIEW && d.bozza && <p class="note" style="margin-bottom:24px">Scheda dimostrativa costruita su fonti pubbliche: dati da validare con la startup prima della pubblicazione.</p>}
+        <div class="prose"><Content /></div>
+        {d.riconoscimenti.length > 0 && (
+          <>
+            <h3 style="margin-top:32px">Riconoscimenti</h3>
+            <ul class="ticks">{d.riconoscimenti.map((r) => <li>{r}</li>)}</ul>
+          </>
+        )}
+        {d.team.length > 0 && (
+          <>
+            <h3 style="margin-top:32px">Team</h3>
+            <ul class="facts">{d.team.map((t) => <li><span>{t.ruolo}</span><span>{t.nome}</span></li>)}</ul>
+          </>
+        )}
+        <h3 style="margin-top:32px">In sintesi</h3>
+        <ul class="facts">
+          {fatti.map(([k, v]) => <li><span>{k}</span><span>{v}</span></li>)}
+          {d.sito && <li><span>Sito</span><span><a href={d.sito} rel="noopener" target="_blank">{d.sito.replace(/^https?:\/\//, '')}</a></span></li>}
+          {d.registro && <li><span>Registro</span><span><a href={d.registro} rel="noopener" target="_blank">Scheda nel registro delle startup innovative <Icon name="ext" class="inline-ic" /></a></span></li>}
+        </ul>
+      </div>
+      <aside class="aside-box">
+        {d.stato === 'in-raccolta' ? (
+          <>
+            <h3>Sei un investitore?</h3>
+            <p class="muted">La scheda completa — numeri, piano, condizioni del round — è riservata agli investitori registrati.</p>
+            {d.campagna && <p><strong>Campagna su {d.campagna.piattaforma}:</strong> {d.campagna.stato}</p>}
+            <div class="btn-row">
+              <a class="btn btn--blu" href="/investitori/#registrazione">Richiedi la scheda completa</a>
+              {d.campagna && <a class="btn btn--ghost" href={d.campagna.url} rel="noopener" target="_blank">Vai al portale <Icon name="ext" /></a>}
+            </div>
+          </>
+        ) : (
+          <>
+            <h3>Hai un progetto simile?</h3>
+            <p class="muted">Ogni startup del portfolio è partita da una prevalutazione. Bastano pochi minuti.</p>
+            <a class="btn btn--primary" href="/prevalutazione/#startup">Avvia la prevalutazione <Icon name="arrow" /></a>
+          </>
+        )}
+        <p class="small muted" style="margin:20px 0 0">Contenuto informativo: non costituisce offerta al pubblico né sollecitazione all'investimento.</p>
+      </aside>
+    </div>
+  </section>
+
+  {altre.length > 0 && (
+    <section class="band band--tint">
+      <div class="wrap">
+        <div class="sec-head"><div><h2>Altre startup del portfolio</h2></div><a class="arrow-link" href="/portfolio/">Tutto il portfolio <Icon name="arrow" /></a></div>
+        <div class="g3">{altre.map((x) => <StartupCard s={x} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>

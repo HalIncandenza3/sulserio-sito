@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+---
+<Base title="Rete e finanza alternativa: Circuito Linx ed equity crowdfunding" description="Circuito Linx, rete di oltre 1.500 imprese con credito commerciale a tasso zero, equity crowdfunding con Entera, finanza agevolata e investitori privati: gli strumenti di SulSerio Farm.">
+  <PageHero title="Rete e finanza alternativa" lead="Il capitale non arriva da una sola porta. SulSerio combina investitori privati, equity crowdfunding, finanza agevolata e una rete di oltre 1.500 imprese con credito a tasso zero." crumbs={[{ label: 'Servizi' }, { label: 'Rete e finanza alternativa' }]} />
+
+  <section class="band" aria-labelledby="linx-t">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">Circuito Linx</span>
+        <h2 id="linx-t">Una community di oltre 1.500 imprese</h2>
+        <p class="lead">Un circuito di credito commerciale tra imprese: si compra e si vende dentro la rete, con credito a tasso zero.</p>
+      </div>
+      <div>
+        <ul class="ticks">
+          <li><strong>Credito a tasso zero</strong> per acquistare beni e servizi dalle imprese del circuito</li>
+          <li><strong>Nuovi clienti</strong> per le startup, fin dai primi mesi di attività</li>
+          <li><strong>Liquidità preservata</strong>: parte degli scambi non passa dalla cassa</li>
+          <li><strong>Relazioni</strong> con imprenditori di tutto il Nord Italia</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--tint" aria-labelledby="strum-t">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="kicker">Gli strumenti</span><h2 id="strum-t">Equity, debito, agevolata: la combinazione giusta</h2></div></div>
+      <div class="g2">
+        <div class="card"><div class="card__icon"><Icon name="users" /></div><h3>Equity crowdfunding con Entera</h3><p class="muted">Prepariamo la startup alla campagna — valutazione, documenti, comunicazione — e la accompagniamo sul portale di Entera (già CrowdFundMe), autorizzato come fornitore europeo di servizi di crowdfunding.</p></div>
+        <div class="card"><div class="card__icon"><Icon name="coins" /></div><h3>Business angel e investitori</h3><p class="muted">L'Investment Book e MondoInnovazione portano le startup selezionate davanti a business angel, venture capital e imprese interessate a investire.</p></div>
+        <div class="card"><div class="card__icon"><Icon name="doc" /></div><h3>Finanza agevolata e bandi</h3><p class="muted">Individuiamo bandi e incentivi coerenti con il progetto e aiutiamo ad accedervi con tempi più rapidi e domande complete.</p></div>
+        <div class="card"><div class="card__icon"><Icon name="building" /></div><h3>Debito e rapporti bancari</h3><p class="muted">Un piano finanziario credibile apre la porta al credito: lo costruiamo insieme e lo presentiamo agli istituti.</p></div>
+      </div>
+      <p class="note" style="margin-top:28px">I contenuti di questa pagina hanno carattere informativo. Gli investimenti avvengono esclusivamente tramite i canali autorizzati o direttamente con le società interessate.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="inv-t">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">Per chi investe</span>
+        <h2 id="inv-t">Un canale verso le startup che lavora tutto l'anno</h2>
+      </div>
+      <div>
+        <p class="lead">Non solo poche giornate l'anno: l'Investment Book è sempre aggiornato con le startup in raccolta, e chi si registra riceve le nuove schede.</p>
+        <div class="btn-row"><a class="btn btn--blu" href="/investitori/">Area investitori <Icon name="arrow" /></a><a class="btn btn--ghost" href="/portfolio/#investment-book">Investment Book</a></div>
+      </div>
+    </div>
+  </section>
+
+  <CtaFinal />
+</Base>

@@ -1,0 +1,7 @@
+[
+  { "id": "andrea-marcarelli", "nome": "Andrea Marcarelli", "ruolo": "Ideatore e direttore · PMI Advisor", "gruppo": "soci", "bio": "Ha immaginato SulSerio Farm visitando un'ex industria tessile di Seriate: non un coworking, ma un laboratorio d'impresa capace di generare valore. Guida la selezione dei progetti e il fundraising.", "ordine": 1 },
+  { "id": "claudio-gualdi", "nome": "Claudio Gualdi", "ruolo": "Co-fondatore · Devon", "gruppo": "soci", "bio": "Imprenditore nel B2C, tra i promotori del progetto attraverso Devon srl.", "ordine": 2 },
+  { "id": "ivo-nardella", "nome": "Ivo A. Nardella", "ruolo": "Co-fondatore · Presidente e AD del gruppo Tecniche Nuove", "gruppo": "soci", "bio": "Tra i primi investitori di SulSerio Farm; porta nel progetto la rete editoriale ed eventi del gruppo Tecniche Nuove.", "ordine": 3 },
+  { "id": "gianluigi-vigano", "nome": "Gianluigi Viganò", "ruolo": "Co-fondatore · CEO di Linking", "gruppo": "soci", "bio": "Guida Linking, piattaforma per la gestione amministrativa e la sostenibilità delle PMI.", "ordine": 4 },
+  { "id": "roberto-massimo-caboni", "nome": "Roberto Massimo Caboni", "ruolo": "Co-fondatore · Valleo", "gruppo": "soci", "bio": "Imprenditore nel settore delle telecomunicazioni.", "ordine": 5 }
+]

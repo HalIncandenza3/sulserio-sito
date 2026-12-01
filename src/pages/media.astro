@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import MediaList from '../components/MediaList.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../config';
+
+const items = (await getCollection('media')).sort((a, b) => +b.data.data - +a.data.data);
+const TIPI = [
+  { k: 'stampa', l: 'Rassegna stampa' },
+  { k: 'contributo', l: 'Contributi e interviste' },
+  { k: 'evento', l: 'Eventi' },
+  { k: 'fiera', l: 'Fiere' },
+].map((t) => ({ ...t, n: items.filter((i) => i.data.tipo === t.k).length })).filter((t) => t.n);
+const testate = new Set(items.map((i) => i.data.testata)).size;
+---
+<Base title="Media e rassegna stampa" description="Rassegna stampa, interviste, eventi e fiere di SulSerio Farm, incubatore certificato MIMIT: un archivio sempre aggiornato.">
+  <PageHero title="Media" lead="Quello che SulSerio dice e quello che si dice di SulSerio: rassegna stampa, interventi, eventi e fiere in un archivio che non scade dopo una settimana." crumbs={[{ label: 'Media' }]}>
+    <p style="margin:24px 0 0;color:var(--blu-100)"><b class="num" style="color:#fff;font-size:22px">{items.length}</b> uscite · <b class="num" style="color:#fff;font-size:22px">{testate}</b> testate</p>
+  </PageHero>
+
+  <section class="band" aria-label="Archivio">
+    <div class="wrap split">
+      <div>
+        <div class="filters" role="group" aria-label="Filtra per tipo" style="flex-direction:column;align-items:flex-start">
+          <button type="button" aria-pressed="true" data-f="tutti">Tutto <span>{items.length}</span></button>
+          {TIPI.map((t) => <button type="button" aria-pressed="false" data-f={t.k}>{t.l} <span>{t.n}</span></button>)}
+        </div>
+        <div class="aside-box" style="position:static;margin-top:12px">
+          <h3>Per giornalisti</h3>
+          <p class="muted small">Materiali, dati e interviste con i soci di SulSerio.</p>
+          <p style="margin:0"><a href={`mailto:${SITE.email}?subject=Richiesta%20stampa`}>{SITE.email}</a></p>
+          <p style="margin:14px 0 0"><a class="social" href={SITE.linkedin} rel="noopener" target="_blank"><Icon name="linkedin" /> Segui SulSerio su LinkedIn</a></p>
+        </div>
+      </div>
+      <div id="m-list"><MediaList items={items} /></div>
+    </div>
+  </section>
+</Base>
+<script is:inline>
+{
+  const btns = document.querySelectorAll('.filters button');
+  const rows = document.querySelectorAll('#m-list .mitem');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    rows.forEach((r) => { r.hidden = !(b.dataset.f === 'tutti' || r.dataset.tipo === b.dataset.f); });
+  }));
+}
+</script>

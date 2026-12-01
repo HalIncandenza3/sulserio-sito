@@ -1,0 +1,49 @@
+---
+import { NAV, PREVIEW } from '../config';
+import Icon from './Icon.astro';
+const path = Astro.url.pathname.replace(/\.html$/, '/').replace(/\/?$/, '/');
+const isActive = (href: string) => href !== '/' && path.startsWith(href);
+---
+{PREVIEW && <div class="preview-ribbon">Anteprima di progetto · contenuti e dati delle startup in validazione</div>}
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="hdr__logo" href="/" aria-label="SulSerio Farm, home"><img src="/img/logo-compact.svg" alt="SulSerio Farm" width="172" height="37" /></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu">
+      <Icon name="menu" />
+    </button>
+    <nav class="nav" id="nav" aria-label="Principale">
+      <ul class="nav__list">
+        {NAV.map((n) => n.children ? (
+          <li class="nav__item">
+            <button class="nav__link" type="button" aria-expanded="false" aria-current={n.children.some((c) => isActive(c.href)) ? 'page' : undefined}>{n.label}<Icon name="chevron" /></button>
+            <ul class="nav__drop">
+              {n.children.map((c) => <li><a href={c.href}><strong>{c.label}</strong><span>{c.desc}</span></a></li>)}
+            </ul>
+          </li>
+        ) : (
+          <li class="nav__item"><a class="nav__link" href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+      <a class="btn btn--primary nav__cta" href="/prevalutazione/">Prevalutazione</a>
+    </nav>
+  </div>
+</header>
+<script is:inline>
+{
+  const b = document.querySelector('.burger'), n = document.getElementById('nav');
+  b.addEventListener('click', () => {
+    const o = n.classList.toggle('open');
+    b.setAttribute('aria-expanded', String(o));
+    b.setAttribute('aria-label', o ? 'Chiudi il menu' : 'Apri il menu');
+  });
+  document.querySelectorAll('.nav__item > button').forEach((t) => {
+    t.addEventListener('click', () => {
+      const li = t.parentElement, o = li.classList.toggle('open');
+      t.setAttribute('aria-expanded', String(o));
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { n.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); document.querySelectorAll('.nav__item.open').forEach((li) => li.classList.remove('open')); }
+  });
+}
+</script>

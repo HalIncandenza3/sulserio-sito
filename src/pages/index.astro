@@ -1,0 +1,217 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import StartupCard from '../components/StartupCard.astro';
+import MediaList from '../components/MediaList.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { getCollection } from 'astro:content';
+import { NUMERI } from '../config';
+
+const startup = (await getCollection('startup')).sort((a, b) => a.data.ordine - b.data.ordine);
+const media = (await getCollection('media')).sort((a, b) => +b.data.data - +a.data.data).slice(0, 4);
+const partner = (await getCollection('partner')).sort((a, b) => a.data.ordine - b.data.ordine);
+const evento = (await getCollection('eventi')).find((e) => e.id === 'mondoinnovazione-2026');
+const lev = startup.find((s) => s.id === 'levitology');
+
+const linee = [
+  { icon: 'rocket', t: 'Startup innovative', d: "Dalla validazione dell'idea alla costituzione, fino al fundraising e all'ingresso dell'incubatore nel capitale.", href: '/startup/' },
+  { icon: 'factory', t: 'PMI in transizione', d: "Cessione, passaggio generazionale, ricerca di partner. E l'incontro tra PMI consolidate e startup.", href: '/pmi/' },
+  { icon: 'network', t: 'Rete e finanza alternativa', d: 'Circuito Linx, una community di oltre 1.500 imprese, ed equity crowdfunding con Entera.', href: '/finanza/' },
+];
+const pos = [
+  { icon: 'coins', t: 'Fundraising al centro', d: 'Lavoriamo da advisor finanziario: equity, debito e finanza agevolata, non corsi.' },
+  { icon: 'equity', t: "L'incubatore entra nel capitale", d: 'Quando il progetto lo merita, investiamo anche noi. Gli interessi sono allineati.' },
+  { icon: 'filter', t: 'Selezione rigorosa', d: 'Pochi progetti, scelti bene. Il tempo dei soci va a chi ha le carte in regola.' },
+  { icon: 'zero', t: 'Credito a tasso zero con Linx', d: 'La rete Circuito Linx offre credito commerciale a tasso zero tra imprese.' },
+  { icon: 'handshake', t: 'Contaminazione PMI–startup', d: 'Mettiamo in relazione startup e imprese esistenti: clienti, partner, acquirenti.' },
+  { icon: 'target', t: 'Concretezza', d: 'Imprenditori e consulenti con exit alle spalle. Risultati misurabili, non promesse.' },
+];
+const percorso = [
+  { t: 'Prevalutazione', d: 'Online e gratuita: idea, team, validazione, fabbisogno.' },
+  { t: 'Incontro', d: 'Un socio legge la scheda e incontra i progetti in linea.' },
+  { t: 'Piano su misura', d: 'Obiettivi, tempi e fabbisogno finanziario messi in fila.' },
+  { t: 'Costituzione', d: 'Startup innovativa, sede, governance, incubazione.' },
+  { t: 'Fundraising', d: 'Investitori, MondoInnovazione, crowdfunding, agevolata.' },
+  { t: 'Lancio', d: 'Sito e scheda investitori in una settimana.' },
+];
+---
+<Base title="SulSerio Farm · Incubatore certificato MIMIT in Lombardia" description="Incubatore certificato MIMIT e laboratorio d'impresa a Seriate (Bergamo). Fundraising, equity e finanza agevolata per startup innovative e PMI in Lombardia e nel Nord Italia.">
+
+  <section class="hero" aria-labelledby="hero-t">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <span class="badge"><Icon name="seal" /> Incubatore certificato dal Ministero delle Imprese e del Made in Italy</span>
+        <h1 id="hero-t" class="hero__title"><span>Dall'idea</span><span>al round.</span><span>Sul serio.</span></h1>
+        <p class="lead">SulSerio Farm è l'incubatore certificato e laboratorio d'impresa con sede a Seriate. Lavoriamo da advisor finanziario: al centro non c'è la formazione, ma il fundraising — equity, debito e finanza agevolata — per startup innovative e PMI del Nord Italia.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/prevalutazione/">Avvia la prevalutazione <Icon name="arrow" /></a>
+          <a class="btn btn--ghost" href="/portfolio/">Sfoglia il portfolio</a>
+        </div>
+      </div>
+        <div class="deck" aria-label="Anteprima dell'Investment Book">
+          <div class="deck__head"><strong>Investment Book</strong><span>Portfolio SulSerio</span></div>
+          {lev && (
+            <a class="sheet" href={`/portfolio/${lev.id}/`} style="display:block;text-decoration:none">
+              <div class="sheet__top"><span class="sheet__name">{lev.data.nome}</span><span class="pill pill--in-raccolta">In raccolta</span></div>
+              <div class="sheet__meta">{lev.data.settore} · {lev.data.riconoscimenti[0]}</div>
+            </a>
+          )}
+          <div class="sheet">
+            <div class="sheet__top"><span class="sheet__fig num">100k + 400k €</span><span class="pill pill--round-chiuso">Round chiusi</span></div>
+            <div class="sheet__meta">Due aumenti di capitale firmati nello stesso giorno: 100 mila e 400 mila euro, per il 26,5%.</div>
+          </div>
+          <div class="sheet">
+            <div class="sheet__top"><span class="sheet__fig num">1 M€</span><span class="pill pill--incubata">Post-money</span></div>
+            <div class="sheet__meta">Valutazione raggiunta a sei mesi dalla prima edizione di MondoInnovazione.</div>
+          </div>
+          <a class="deck__foot arrow-link" href="/portfolio/#investment-book">Apri l'Investment Book <Icon name="arrow" /></a>
+        </div>
+    </div>
+  </section>
+
+  <section class="figures" aria-label="SulSerio in numeri">
+    <div class="wrap figures__in">
+      {NUMERI.map((n) => <div class="figure"><b class="num">{n.valore}</b><span>{n.etichetta}</span></div>)}
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="linee-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Cosa facciamo</span>
+          <h2 id="linee-t">Un laboratorio d'impresa, tre linee di lavoro</h2>
+        </div>
+      </div>
+      <div class="g3">
+        {linee.map((l) => (
+          <a class="card card--link" href={l.href}>
+            <div class="card__icon"><Icon name={l.icon} /></div>
+            <h3>{l.t}</h3>
+            <p class="muted">{l.d}</p>
+            <span class="arrow-link">Approfondisci <Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--tint" aria-labelledby="pos-t">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">Posizionamento</span>
+        <h2 id="pos-t">Un incubatore che ragiona da investitore</h2>
+        <p class="lead">Un posizionamento netto e raro: selezioniamo pochi progetti, li portiamo verso il capitale e, quando ci crediamo, entriamo nella compagine sociale.</p>
+        <a class="arrow-link" href="/incubatore/">Chi siamo e come lavoriamo <Icon name="arrow" /></a>
+      </div>
+      <div class="pos">
+        {pos.map((p) => (
+          <div class="pos__item"><Icon name={p.icon} /><div><h3>{p.t}</h3><p>{p.d}</p></div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="perc-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Il percorso</span>
+          <h2 id="perc-t">Dalla prima scheda al lancio sul mercato</h2>
+        </div>
+        <a class="btn btn--blu" href="/prevalutazione/">Inizia dal passo 1 <Icon name="arrow" /></a>
+      </div>
+      <ol class="percorso">
+        {percorso.map((p) => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band--tint" aria-labelledby="port-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Portfolio</span>
+          <h2 id="port-t">Risultati consultabili e verificabili</h2>
+          <p class="lead">Track record e Investment Book in un unico posto: ogni startup con la sua scheda, il suo stato e i suoi traguardi.</p>
+        </div>
+        <a class="arrow-link" href="/portfolio/">Tutto il portfolio <Icon name="arrow" /></a>
+      </div>
+      <div class="g3">
+        {startup.slice(0, 3).map((s) => <StartupCard s={s} />)}
+      </div>
+    </div>
+  </section>
+
+  {evento && (
+    <section class="band band--blu" aria-labelledby="mi-t">
+      <div class="wrap split">
+        <div>
+          <span class="kicker">MondoInnovazione</span>
+          <h2 id="mi-t">La giornata in cui le startup incontrano i capitali</h2>
+          <p class="lead">L'evento di SulSerio che mette in contatto startup innovative, investitori e imprese. Le startup arrivano dopo 40 ore di preparazione; gli investitori trovano progetti già selezionati.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href={`/eventi/${evento.id}/`}>Com'è andata l'edizione 2026 <Icon name="arrow" /></a>
+          </div>
+        </div>
+        <div>
+          <div class="g2" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid rgba(255,255,255,.18)">
+            {evento.data.numeri.map((n) => (
+              <div style="padding:22px 0;border-bottom:1px solid rgba(255,255,255,.18)">
+                <b class="num" style="display:block;font-size:clamp(36px,4vw,52px);line-height:1;color:#fff">{n.valore}</b>
+                <span style="color:var(--blu-100);font-size:15px">{n.etichetta}</span>
+              </div>
+            ))}
+          </div>
+          <p class="small" style="margin-top:18px;color:var(--blu-100)">Podio 2026: 1ª Levitology · 2ª Innova Musei · 3ª Amakea</p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="band" aria-labelledby="cert-t">
+    <div class="wrap">
+      <div class="cert">
+        <div class="seal" aria-hidden="true"><div>Incubatore<b>MIMIT</b>certificato</div></div>
+        <div>
+          <span class="kicker">Certificazione</span>
+          <h2 id="cert-t" style="font-size:clamp(28px,3vw,40px)">Incubatore certificato di startup innovative dal 2025</h2>
+          <p class="muted" style="max-width:70ch">SulSerio Farm è iscritta alla sezione speciale del Registro delle imprese riservata agli incubatori certificati (art. 25 DL 179/2012). È il risultato di una verifica rigorosa sulla solidità organizzativa, gestionale e finanziaria della struttura: più credibilità per le startup che seguiamo, più fiducia per chi investe.</p>
+          <a class="arrow-link" href="/incubatore/#certificazione">Cosa significa per startup e investitori <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--tint" aria-labelledby="media-t">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">Media</span>
+        <h2 id="media-t">Cosa diciamo, cosa si dice di noi</h2>
+        <p class="lead">Rassegna stampa, interventi, eventi e fiere in un archivio sempre aggiornato.</p>
+        <a class="arrow-link" href="/media/">Tutto l'archivio <Icon name="arrow" /></a>
+      </div>
+      <MediaList items={media} showTag={false} />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="rete-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Rete ed ecosistema</span>
+          <h2 id="rete-t">Soci e partner che lavorano con noi</h2>
+        </div>
+        <a class="arrow-link" href="/incubatore/#rete">Conosci la rete <Icon name="arrow" /></a>
+      </div>
+      <div class="wall">
+        {partner.map((p) => p.data.url
+          ? <a href={p.data.url} rel="noopener" target="_blank">{p.data.logo ? <img src={p.data.logo} alt={p.data.nome} loading="lazy" /> : <b>{p.data.nome}</b>}<span>{p.data.ruolo}</span></a>
+          : <div>{p.data.logo ? <img src={p.data.logo} alt={p.data.nome} loading="lazy" /> : <b>{p.data.nome}</b>}<span>{p.data.ruolo}</span></div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <CtaFinal />
+</Base>

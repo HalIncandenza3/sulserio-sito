@@ -1,0 +1,17 @@
+---
+interface Props { title: string; lead?: string; crumbs?: { label: string; href?: string }[] }
+const { title, lead, crumbs = [] } = Astro.props;
+---
+<section class="phero">
+  <div class="wrap">
+    {crumbs.length > 0 && (
+      <ol class="crumbs" aria-label="Percorso">
+        <li><a href="/">Home</a></li>
+        {crumbs.map((c) => <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}
+      </ol>
+    )}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

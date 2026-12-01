@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import { PREVIEW, STATI } from '../config';
+interface Props { s: any }
+const { s } = Astro.props;
+const d = s.data;
+---
+<a class="sc" href={`/portfolio/${s.id}/`} data-stato={d.stato}>
+  <div class="sc__line"></div>
+  <div class="sc__body">
+    <div class="sc__top">
+      <span class="sc__sector">{d.settore}</span>
+      <span class={`pill pill--${d.stato}`}>{STATI[d.stato]}</span>
+    </div>
+    <h3>{d.nome}</h3>
+    <p>{d.sintesi}</p>
+    {d.riconoscimenti[0] && <div class="sc__award"><Icon name="award" /><span>{d.riconoscimenti[0]}</span></div>}
+    <div class="sc__foot">
+      <span>{d.anno ? `In SulSerio dal ${d.anno}` : 'Portfolio SulSerio'}</span>
+      <b class="arrow-link">{d.stato === 'in-raccolta' ? 'Scheda investitori' : 'Scheda'} <Icon name="arrow" /></b>
+    </div>
+  </div>
+  {PREVIEW && d.bozza && <span class="draft-flag">dati da validare</span>}
+</a>

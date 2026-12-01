@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+interface Props { items: any[]; showTag?: boolean }
+const { items, showTag = true } = Astro.props;
+const TIPI: Record<string, string> = { stampa: 'Rassegna stampa', contributo: 'Contributi', evento: 'Eventi', fiera: 'Fiere' };
+const fmt = (d: Date) => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<ul class="mlist">
+  {items.map((m) => (
+    <li class="mitem" data-tipo={m.data.tipo}>
+      <time datetime={m.data.data.toISOString().slice(0, 10)}>{fmt(m.data.data)}</time>
+      <div>
+        <div class="mitem__src">{m.data.testata}</div>
+        <h3><a href={m.data.url} rel="noopener" target="_blank">{m.data.titolo}<span class="sr-only"> (si apre in una nuova scheda)</span></a></h3>
+        {m.data.estratto && <p>{m.data.estratto}</p>}
+      </div>
+      {showTag && <span class="mitem__tag">{TIPI[m.data.tipo]}</span>}
+    </li>
+  ))}
+</ul>

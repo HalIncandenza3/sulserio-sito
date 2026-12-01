@@ -1,0 +1,46 @@
+---
+import { SITE, SEDI } from '../config';
+import Icon from './Icon.astro';
+const anno = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div>
+        <img class="ftr__logo" src="/img/logo-white.svg" alt="SulSerio Farm — Incubatore certificato, laboratorio d'impresa" width="200" height="58" />
+        <p>Incubatore certificato MIMIT e laboratorio d'impresa. Fundraising, equity e finanza agevolata per startup innovative e PMI del Nord Italia.</p>
+        <p><a class="social" href={SITE.linkedin} rel="noopener"><Icon name="linkedin" /> LinkedIn</a></p>
+      </div>
+      <div>
+        <h4>Sedi</h4>
+        <ul>
+          {SEDI.map((s) => <li class="ftr__sede"><b>{s.citta}</b>{s.principale && ' · sede principale'}<br />{s.indirizzo}, {s.citta} ({s.prov})</li>)}
+        </ul>
+      </div>
+      <div>
+        <h4>SulSerio</h4>
+        <ul>
+          <li><a href="/incubatore/">L'incubatore</a></li>
+          <li><a href="/startup/">Startup innovative</a></li>
+          <li><a href="/pmi/">PMI in transizione</a></li>
+          <li><a href="/finanza/">Rete e finanza alternativa</a></li>
+          <li><a href="/launching-kit/">Launching kit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contatti</h4>
+        <ul>
+          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          {SITE.telefono && <li><a href={`tel:${SITE.telefono.replace(/\s/g, '')}`}>{SITE.telefono}</a></li>}
+          <li><a href="/prevalutazione/">Prevalutazione online</a></li>
+          <li><a href="/investitori/">Area investitori</a></li>
+          <li><a href="/contatti/">Scrivici</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr__bottom">
+      <span>© {anno} {SITE.ragioneSociale}{SITE.piva && ` · P.IVA ${SITE.piva}`} · Via Libertà 29, Seriate (BG)</span>
+      <span><a href="/privacy/">Privacy</a> · <a href="/privacy/#cookie">Cookie</a></span>
+    </div>
+  </div>
+</footer>

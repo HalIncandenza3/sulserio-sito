@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import StartupCard from '../../components/StartupCard.astro';
+import CtaFinal from '../../components/CtaFinal.astro';
+import { getCollection } from 'astro:content';
+import { STATI } from '../../config';
+
+const all = (await getCollection('startup')).sort((a, b) => a.data.ordine - b.data.ordine);
+const book = all.filter((s) => s.data.stato === 'in-raccolta');
+const conteggi = Object.keys(STATI).map((k) => ({ k, label: STATI[k], n: all.filter((s) => s.data.stato === k).length })).filter((c) => c.n);
+const risultati = [
+  { v: '100k + 400k €', d: 'Due aumenti di capitale firmati nello stesso giorno, per il 26,5%.' },
+  { v: '1 M€', d: 'Valutazione post-money raggiunta da una startup a sei mesi dalla prima edizione di MondoInnovazione.' },
+  { v: '11', d: 'Startup ospitate al momento della certificazione MIMIT, nel 2025.' },
+];
+---
+<Base title="Portfolio startup: track record e Investment Book" description="Il portfolio di SulSerio Farm: le startup seguite, il loro stato e i risultati. Investment Book con le startup in raccolta per business angel e investitori.">
+  <PageHero title="Portfolio SulSerio" lead="Tutte le startup di SulSerio in un unico posto, consultabili e verificabili. Quando una startup chiude il round, passa dall'Investment Book al track record: il portfolio segue il ciclo di vita delle imprese." crumbs={[{ label: 'Portfolio' }]} />
+
+  <section class="band band--tint" aria-labelledby="ris-t">
+    <div class="wrap">
+      <h2 id="ris-t" class="sr-only">Risultati</h2>
+      <div class="results">
+        {risultati.map((r) => <div class="result"><b class="num">{r.v}</b><p>{r.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="investment-book" aria-labelledby="ib-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Investment Book</span>
+          <h2 id="ib-t">Startup in raccolta</h2>
+          <p class="lead">Una scheda estesa per ogni startup che sta raccogliendo capitali: progetto, team, stadio, cosa cerca, campagna attiva. Gli investitori registrati ricevono le nuove schede.</p>
+        </div>
+        <a class="btn btn--blu" href="/investitori/#registrazione">Ricevi l'Investment Book <Icon name="arrow" /></a>
+      </div>
+      {book.length ? <div class="g3">{book.map((s) => <StartupCard s={s} />)}</div> : <p class="empty">Nessuna raccolta aperta in questo momento. Registrati per ricevere le prossime schede.</p>}
+    </div>
+  </section>
+
+  <section class="band band--tint" id="track-record" aria-labelledby="tr-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Track record</span>
+          <h2 id="tr-t">Tutte le startup seguite</h2>
+        </div>
+      </div>
+      <div class="filters" role="group" aria-label="Filtra per stato">
+        <button type="button" aria-pressed="true" data-f="tutte">Tutte <span>{all.length}</span></button>
+        {conteggi.map((c) => <button type="button" aria-pressed="false" data-f={c.k}>{c.label} <span>{c.n}</span></button>)}
+      </div>
+      <div class="g3" id="tr-grid">
+        {all.map((s) => <StartupCard s={s} />)}
+      </div>
+      <p class="note" style="margin-top:32px">Le schede hanno carattere esclusivamente informativo e non costituiscono offerta al pubblico né sollecitazione all'investimento. L'investimento avviene sempre attraverso i canali autorizzati o direttamente con la società.</p>
+    </div>
+  </section>
+
+  <CtaFinal />
+</Base>
+<script is:inline>
+{
+  const btns = document.querySelectorAll('.filters button');
+  const cards = document.querySelectorAll('#tr-grid .sc');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const f = b.dataset.f;
+    cards.forEach((c) => { c.hidden = !(f === 'tutte' || c.dataset.stato === f); });
+  }));
+}
+</script>

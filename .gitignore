@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-preview/
+.astro/
+moduli-ricevuti/
+.DS_Store
+.env*
+*.pem
+*.key
+*.sql
+Thumbs.db

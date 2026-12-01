@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { getCollection } from 'astro:content';
+import { SEDI } from '../config';
+
+const team = (await getCollection('team')).sort((a, b) => a.data.ordine - b.data.ordine);
+const gruppi = [
+  { k: 'soci', t: 'Soci fondatori' },
+  { k: 'consulenti', t: 'Consulenti' },
+  { k: 'mentor', t: 'Mentor' },
+].map((g) => ({ ...g, persone: team.filter((p) => p.data.gruppo === g.k) })).filter((g) => g.persone.length);
+const partner = (await getCollection('partner')).sort((a, b) => a.data.ordine - b.data.ordine);
+const iniziali = (n: string) => n.split(' ').filter((w) => /^[A-ZÀ-Ý]/.test(w) && w.length > 2).slice(0, 2).map((w) => w[0]).join('');
+
+const metodo = [
+  { t: 'Consulenti con exit alle spalle', d: 'Chi ti affianca ha già costruito, finanziato e ceduto imprese.' },
+  { t: 'Imprenditori, non formatori', d: 'Soci che gestiscono aziende ogni giorno e conoscono i problemi reali.' },
+  { t: 'Investitori qualificati nella compagine', d: "L'incubatore stesso può entrare nel capitale delle startup selezionate." },
+  { t: 'Una rete di oltre 1.500 imprese', d: 'Clienti, fornitori e partner raggiungibili attraverso Circuito Linx.' },
+  { t: 'Approccio da laboratorio', d: 'Idee e modelli di business messi alla prova prima di investire tempo e capitali.' },
+  { t: 'Servizi professionali dedicati', d: 'Legale, fiscale, amministrativo e comunicazione in un unico punto di accesso.' },
+];
+---
+<Base title="L'incubatore" description="SulSerio Farm: incubatore certificato MIMIT nato a Seriate nel 2022. Soci fondatori, metodo, certificazione e rete di partner per startup e PMI del Nord Italia.">
+  <PageHero title="Un laboratorio d'impresa che ragiona da investitore" lead="Nato a Seriate nel dicembre 2022 da un gruppo di imprenditori e consulenti, SulSerio Farm accompagna startup innovative e PMI verso il capitale. Dal 2025 è incubatore certificato." crumbs={[{ label: "L'incubatore" }]} />
+
+  <section class="band" aria-labelledby="storia-t">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">La storia</span>
+        <h2 id="storia-t">Da un'ex industria tessile a un incubatore certificato</h2>
+      </div>
+      <div class="prose">
+        <p class="lead" style="color:var(--ink)">L'idea nasce visitando un'ex industria tessile di Seriate. Il primo pensiero era un coworking; la scelta è stata più coraggiosa: un incubatore con laboratorio d'impresa, un luogo capace di generare valore e non solo spazi.</p>
+        <p>Il progetto prende forma per iniziativa di Claudio Gualdi attraverso Devon, Andrea Marcarelli con PMI Advisor, Gianluigi Viganò (Linking), Ivo A. Nardella (gruppo Tecniche Nuove) e Roberto Massimo Caboni (Valleo). Imprenditori di settori diversi, uniti da un'idea precisa: le startup di oggi saranno le imprese di domani, ma servono servizi ad alto valore aggiunto e accesso reale ai capitali.</p>
+        <p>Oggi SulSerio lavora da Seriate, Albiate e Milano e segue progetti in tutto il Nord Italia. Il punto di forza resta lo stesso: mettere in relazione startup e imprese esistenti.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--tint" id="certificazione" aria-labelledby="cert-t">
+    <div class="wrap">
+      <div class="cert" style="margin-bottom:clamp(28px,4vw,48px)">
+        <div class="seal" aria-hidden="true"><div>Incubatore<b>MIMIT</b>certificato</div></div>
+        <div>
+          <span class="kicker">Settembre 2025</span>
+          <h2 id="cert-t" style="font-size:clamp(28px,3vw,40px)">La certificazione del Ministero delle Imprese e del Made in Italy</h2>
+          <p class="muted" style="max-width:72ch;margin:0">SulSerio Farm è iscritta alla sezione speciale del Registro delle imprese dedicata agli incubatori certificati di startup innovative, ai sensi dell'art. 25 del DL 179/2012. Lo status attesta requisiti verificati su struttura, competenze e attività di supporto alle startup.</p>
+        </div>
+      </div>
+      <div class="g3">
+        <div class="card"><div class="card__icon"><Icon name="rocket" /></div><h3>Per le startup</h3><p class="muted">Un percorso con un soggetto riconosciuto dal Ministero: più credibilità davanti a investitori, banche e partner.</p></div>
+        <div class="card"><div class="card__icon"><Icon name="coins" /></div><h3>Per gli investitori</h3><p class="muted">Progetti selezionati e seguiti da una struttura verificata, con un focus esplicito sul fundraising.</p></div>
+        <div class="card"><div class="card__icon"><Icon name="seal" /></div><h3>Per il territorio</h3><p class="muted">Un punto di riferimento per chi vuole trasformare un'idea in impresa in Lombardia e nel Nord Italia.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="metodo-t">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="kicker">Il metodo</span><h2 id="metodo-t">Cosa trovi in SulSerio</h2></div></div>
+      <div class="pos">
+        {metodo.map((m) => <div class="pos__item"><Icon name="check" /><div><h3>{m.t}</h3><p>{m.d}</p></div></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--tint" id="persone" aria-labelledby="team-t">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="kicker">Le persone</span><h2 id="team-t">Chi c'è dietro SulSerio</h2></div></div>
+      {gruppi.map((g) => (
+        <div style="margin-bottom:40px">
+          {gruppi.length > 1 && <h3 style="margin-bottom:18px">{g.t}</h3>}
+          <div class="people">
+            {g.persone.map((p) => (
+              <article class="person">
+                <div class="avatar">{p.data.foto ? <img src={p.data.foto} alt="" loading="lazy" /> : <span>{iniziali(p.data.nome)}</span>}</div>
+                <h3>{p.data.nome}</h3>
+                <div class="person__role">{p.data.ruolo}</div>
+                {p.data.bio && <p>{p.data.bio}</p>}
+                {p.data.linkedin && <p style="margin-top:12px"><a class="social" href={p.data.linkedin} rel="noopener"><Icon name="linkedin" /> LinkedIn</a></p>}
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="band" id="rete" aria-labelledby="rete-t">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="kicker">Rete ed ecosistema</span><h2 id="rete-t">Una rete che lavora tutto l'anno</h2><p class="lead">Soci industriali, piattaforme di finanza alternativa, una community di imprese e un evento dedicato agli investitori.</p></div></div>
+      <div class="wall" style="margin-bottom:clamp(40px,5vw,64px)">
+        {partner.map((p) => p.data.url
+          ? <a href={p.data.url} rel="noopener" target="_blank">{p.data.logo ? <img src={p.data.logo} alt={p.data.nome} loading="lazy" /> : <b>{p.data.nome}</b>}<span>{p.data.ruolo}</span></a>
+          : <div>{p.data.logo ? <img src={p.data.logo} alt={p.data.nome} loading="lazy" /> : <b>{p.data.nome}</b>}<span>{p.data.ruolo}</span></div>
+        )}
+      </div>
+      <h3 id="sedi">Le sedi</h3>
+      <div class="g3">
+        {SEDI.map((s) => (
+          <div class="card">
+            <div class="card__icon"><Icon name="pin" /></div>
+            <h3>{s.citta}{s.principale && <span class="pill pill--incubata" style="margin-left:10px;vertical-align:middle">Sede principale</span>}</h3>
+            <p class="muted">{s.indirizzo}<br />{s.citta} ({s.prov})</p>
+            <a class="arrow-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`SulSerio Farm ${s.indirizzo} ${s.citta}`)}`} rel="noopener" target="_blank">Apri in Maps <Icon name="ext" /></a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaFinal />
+</Base>

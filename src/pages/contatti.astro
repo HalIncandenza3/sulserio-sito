@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, SEDI, PREVIEW } from '../config';
+---
+<Base title="Contatti" description="Contatta SulSerio Farm, incubatore certificato con sedi a Seriate, Albiate e Milano. Un unico punto di contatto per startup, PMI, investitori e stampa.">
+  <PageHero title="Un solo punto di contatto" lead="Scrivici da qui: smistiamo noi la richiesta al socio giusto. Per valutare un progetto, la strada più rapida è la prevalutazione online." crumbs={[{ label: 'Contatti' }]} />
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <div class="g2" style="grid-template-columns:minmax(0,1fr)">
+          <a class="card card--link" href="/prevalutazione/"><div class="card__icon"><Icon name="doc" /></div><h3>Hai un progetto da valutare?</h3><p class="muted">Usa la prevalutazione online: arriva a SulSerio una scheda completa e ricevi una risposta più rapida.</p><span class="arrow-link">Vai alla prevalutazione <Icon name="arrow" /></span></a>
+          <div class="card">
+            <h3>Recapiti</h3>
+            <p style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><Icon name="mail" class="inline-ic" /> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+            <p style="display:flex;gap:10px;align-items:center;margin:0"><Icon name="linkedin" class="inline-ic" /> <a href={SITE.linkedin} rel="noopener" target="_blank">LinkedIn</a></p>
+            <hr style="border:0;border-top:1px solid var(--line);margin:20px 0" />
+            {SEDI.map((s) => <p class="small" style="margin-bottom:10px"><b>{s.citta}</b>{s.principale && ' · sede principale'}<br /><span class="muted">{s.indirizzo}, {s.citta} ({s.prov})</span></p>)}
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 style="font-size:30px">Scrivici</h2>
+        <form class="form" data-form="contatto" novalidate>
+          <div class="form-row">
+            <div class="field"><label for="c-nome">Nome e cognome</label><input id="c-nome" name="nome" type="text" autocomplete="name" required /><span class="err">Inserisci nome e cognome.</span></div>
+            <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required /><span class="err">Inserisci un indirizzo email valido.</span></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="c-tel">Telefono <span class="hint">facoltativo</span></label><input id="c-tel" name="telefono" type="tel" autocomplete="tel" /></div>
+            <div class="field"><label for="c-mot">Motivo</label>
+              <select id="c-mot" name="motivo" required>
+                <option value="">Seleziona</option><option>Informazioni su startup e incubazione</option><option>PMI: cessione, passaggio generazionale, partner</option><option>Investimenti e Investment Book</option><option>Diventare partner o socio di SulSerio</option><option>Stampa e media</option><option>Altro</option>
+              </select><span class="err">Seleziona un motivo.</span></div>
+          </div>
+          <div class="field"><label for="c-msg">Messaggio</label><textarea id="c-msg" name="messaggio" rows="5" required></textarea><span class="err">Scrivi un breve messaggio.</span></div>
+          <div class="hp" aria-hidden="true"><label>Lascia vuoto <input type="text" name="sito_web" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="field"><label class="consent"><input type="checkbox" name="privacy" value="si" required /><span>Ho letto l'<a href="/privacy/" target="_blank">informativa privacy</a> e acconsento al trattamento dei dati per ricevere una risposta.</span></label><span class="err">Il consenso è necessario per procedere.</span></div>
+          <div class="form-msg" role="status" aria-live="polite"></div>
+          <div><button class="btn btn--primary" type="submit">Invia il messaggio <Icon name="arrow" /></button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <script is:inline src="/js/forms.js" data-endpoint={SITE.formEndpoint} data-preview={PREVIEW ? '1' : '0'}></script>
+</Base>

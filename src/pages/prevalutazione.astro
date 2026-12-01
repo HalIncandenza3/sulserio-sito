@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, PREVIEW } from '../config';
+
+/* Definizione dei percorsi. Per aggiungere o modificare una domanda basta intervenire qui:
+   il riepilogo, la scheda inviata e la validazione si aggiornano da soli. */
+type F = { n: string; l: string; t: string; req?: boolean; o?: string[]; h?: string; ph?: string; ac?: string; max?: number };
+type Step = { title: string; intro?: string; fields: (F | F[])[] };
+
+const SETTORI = ['Software e digitale', 'Industria e manifattura', 'Retail e consumo', 'Food & beverage', 'Salute e life science', 'Energia e ambiente', 'Cultura, turismo, eventi', 'Fintech e servizi finanziari', 'Edilizia e immobiliare', 'Altro'];
+
+const startup: Step[] = [
+  { title: 'Chi sei', intro: 'Ci servono pochi dati per ricontattarti.', fields: [
+    [{ n: 'nome', l: 'Nome e cognome', t: 'text', req: true, ac: 'name' }, { n: 'email', l: 'Email', t: 'email', req: true, ac: 'email' }],
+    [{ n: 'telefono', l: 'Telefono', t: 'tel', ac: 'tel', h: 'facoltativo' }, { n: 'provincia', l: 'Città o provincia', t: 'text', req: true }],
+    [{ n: 'ruolo', l: 'Ruolo nel progetto', t: 'select', req: true, o: ['Fondatore / CEO', 'Co-fondatore', 'Membro del team', 'Altro'] }, { n: 'fonte', l: 'Come ci hai conosciuto', t: 'select', h: 'facoltativo', o: ['LinkedIn', 'MondoInnovazione', 'Passaparola', 'Stampa', 'Ricerca online', 'Altro'] }],
+  ] },
+  { title: "L'idea", intro: 'Descrivi il progetto in modo semplice, come lo racconteresti a un investitore.', fields: [
+    [{ n: 'progetto', l: 'Nome del progetto', t: 'text', req: true }, { n: 'settore', l: 'Settore', t: 'select', req: true, o: SETTORI }],
+    { n: 'problema', l: 'Quale problema risolvi?', t: 'textarea', req: true, max: 600, h: 'massimo 600 caratteri' },
+    { n: 'soluzione', l: 'Qual è la tua soluzione?', t: 'textarea', req: true, max: 600, h: 'massimo 600 caratteri' },
+    { n: 'clienti', l: 'Chi sono i clienti?', t: 'text', req: true, ph: 'es. negozi di arredamento, PMI manifatturiere, famiglie…' },
+    { n: 'innovazione', l: 'Elementi di innovazione', t: 'checkbox', h: 'utili per la qualifica di startup innovativa', o: ['Spese in ricerca e sviluppo', 'Brevetto o software registrato', 'Ricercatori o dottori di ricerca nel team', 'Tecnologia proprietaria', 'Nessuno di questi'] },
+  ] },
+  { title: 'Il team', fields: [
+    [{ n: 'n_soci', l: 'Quanti soci fondatori?', t: 'select', req: true, o: ['1', '2', '3', '4 o più'] }, { n: 'linkedin', l: 'Profilo LinkedIn del referente', t: 'url', h: 'facoltativo', ph: 'https://' }],
+    { n: 'competenze', l: 'Competenze presenti nel team', t: 'checkbox', req: true, o: ['Tecniche e di prodotto', 'Commerciali e marketing', 'Finanziarie e gestionali', 'Esperienza nel settore'] },
+    { n: 'esperienza', l: 'Esperienza imprenditoriale precedente', t: 'radio', req: true, o: ['Sì, con almeno una exit', 'Sì', 'No, è la prima impresa'] },
+    { n: 'impegno', l: 'Impegno sul progetto', t: 'radio', req: true, o: ['Tutti i soci a tempo pieno', 'Almeno un socio a tempo pieno', 'Tutti part-time'] },
+  ] },
+  { title: 'Validazione', intro: 'Le prove contano più delle previsioni.', fields: [
+    { n: 'stadio', l: 'A che punto siete?', t: 'radio', req: true, o: ['Idea', 'Prototipo', 'MVP o progetto pilota', 'Primi clienti paganti', 'Ricavi ricorrenti'] },
+    { n: 'evidenze', l: 'Quali evidenze avete raccolto?', t: 'checkbox', o: ['Interviste a potenziali clienti', "Lettere d'intenti", 'Pilota in corso', 'Clienti paganti', 'Accordi con partner industriali', 'Nessuna per ora'] },
+    [{ n: 'societa', l: 'Società costituita?', t: 'select', req: true, o: ['Non ancora', 'Sì, società di capitali', 'Sì, già iscritta come startup innovativa'] }, { n: 'fatturato', l: 'Fatturato ultimo anno', t: 'select', req: true, o: ['Nessuno', 'Fino a 50.000 €', '50.000 – 250.000 €', 'Oltre 250.000 €'] }],
+  ] },
+  { title: 'Fabbisogno', intro: 'Di quanto capitale avete bisogno e a quali condizioni.', fields: [
+    [{ n: 'importo', l: 'Importo che cercate', t: 'select', req: true, o: ['Fino a 50.000 €', '50.000 – 150.000 €', '150.000 – 500.000 €', '500.000 € – 1 M€', 'Oltre 1 M€'] }, { n: 'capitale_founder', l: 'Capitale già investito dai soci', t: 'select', req: true, o: ['Nessuno', 'Fino a 10.000 €', '10.000 – 50.000 €', 'Oltre 50.000 €'] }],
+    { n: 'uso_fondi', l: 'Come userete i fondi?', t: 'checkbox', req: true, o: ['Sviluppo del prodotto', 'Assunzioni', 'Marketing e vendite', 'Produzione e scorte', 'Internazionalizzazione', 'Altro'] },
+    { n: 'equity', l: "Siete disposti ad aprire il capitale?", t: 'radio', req: true, o: ["Sì, anche all'incubatore", 'Sì, a investitori esterni', 'Preferiamo debito o finanza agevolata'] },
+    { n: 'investitori', l: 'Interesse di investitori finora', t: 'radio', req: true, o: ['Nessun contatto', 'Contatti in corso', 'Impegni o term sheet ricevuti'] },
+    [{ n: 'deck', l: 'Link al pitch deck', t: 'url', h: 'facoltativo', ph: 'https://' }],
+    { n: 'note', l: 'Altro che dovremmo sapere', t: 'textarea', h: 'facoltativo', max: 800 },
+  ] },
+];
+
+const pmi: Step[] = [
+  { title: 'Chi sei', intro: 'Ci servono pochi dati per ricontattarti.', fields: [
+    [{ n: 'nome', l: 'Nome e cognome', t: 'text', req: true, ac: 'name' }, { n: 'email', l: 'Email', t: 'email', req: true, ac: 'email' }],
+    [{ n: 'telefono', l: 'Telefono', t: 'tel', ac: 'tel', h: 'facoltativo' }, { n: 'ruolo', l: 'Ruolo in azienda', t: 'select', req: true, o: ['Titolare o socio', 'Amministratore', 'Direttore finanziario', "Consulente dell'azienda", 'Altro'] }],
+  ] },
+  { title: "L'azienda", fields: [
+    [{ n: 'azienda', l: 'Ragione sociale', t: 'text', req: true, ac: 'organization' }, { n: 'piva', l: 'Partita IVA', t: 'text', h: 'facoltativo' }],
+    [{ n: 'provincia', l: 'Provincia della sede', t: 'text', req: true }, { n: 'settore', l: 'Settore', t: 'select', req: true, o: SETTORI }],
+    [{ n: 'anni', l: 'Anni di attività', t: 'select', req: true, o: ['Meno di 5', '5 – 10', '10 – 25', 'Oltre 25'] }, { n: 'dipendenti', l: 'Dipendenti', t: 'select', req: true, o: ['1 – 9', '10 – 49', '50 – 249', '250 o più'] }],
+    [{ n: 'fatturato', l: 'Fatturato annuo', t: 'select', req: true, o: ['Fino a 1 M€', '1 – 5 M€', '5 – 20 M€', '20 – 50 M€', 'Oltre 50 M€'] }],
+  ] },
+  { title: "L'esigenza", fields: [
+    { n: 'esigenza', l: 'Di cosa avete bisogno?', t: 'radio', req: true, o: ['Cessione totale o parziale', 'Passaggio generazionale', 'Ricerca di soci o partner', 'Innovazione con startup', 'Finanza per la crescita', 'Internazionalizzazione'] },
+    { n: 'orizzonte', l: 'In quali tempi?', t: 'radio', req: true, o: ['Entro 6 mesi', 'Tra 6 e 12 mesi', 'Oltre 12 mesi', 'Sto valutando'] },
+    { n: 'descrizione', l: 'Descrivi la situazione', t: 'textarea', req: true, max: 1000, h: 'massimo 1000 caratteri' },
+    { n: 'advisor', l: 'Sono già coinvolti altri advisor?', t: 'radio', req: true, o: ['No', 'Sì'] },
+  ] },
+];
+
+const paths = [
+  { k: 'startup', titolo: 'Startup', desc: "Un'idea o una startup innovativa da validare, costituire o finanziare.", steps: startup, durata: 'circa 8 minuti' },
+  { k: 'pmi', titolo: 'PMI', desc: 'Cessione, passaggio generazionale, ricerca di partner o di innovazione.', steps: pmi, durata: 'circa 4 minuti' },
+];
+const fid = (k: string, n: string) => `${k}-${n}`;
+---
+<Base title="Prevalutazione online gratuita" description="Prevalutazione online gratuita per startup innovative e PMI: poche domande mirate su idea, team, validazione e fabbisogno. Ti risponde un socio di SulSerio Farm, incubatore certificato.">
+  <PageHero title="Prevalutazione online" lead="Al posto delle schede PDF, un percorso con domande mirate. A SulSerio arriva una scheda ordinata e completa; a te, la risposta di un socio. Gratuita e riservata." crumbs={[{ label: 'Prevalutazione' }]} />
+
+  <section class="band band--tint">
+    <div class="wrap" style="max-width:calc(980px + 2*var(--gut))">
+      <h2 class="sr-only">Scegli il percorso</h2>
+      <div class="entrances" role="group" aria-label="Scegli il percorso">
+        {paths.map((p) => (
+          <button type="button" class="entrance" data-path={p.k} aria-pressed="false" aria-controls={`wz-${p.k}`}>
+            <b>{p.titolo}</b><span>{p.desc}</span><span class="small">{p.steps.length + 1} passi · {p.durata}</span><em>Inizia <Icon name="arrow" /></em>
+          </button>
+        ))}
+      </div>
+
+      {paths.map((p) => (
+        <div class="panel wz" id={`wz-${p.k}`} data-path={p.k} hidden style="margin-top:28px">
+          <div class="progress" aria-hidden="true">
+            <div class="progress__bar"><i></i></div>
+            <div class="progress__label"><b class="wz-step-title"></b><span class="wz-step-n"></span></div>
+          </div>
+          <form data-wizard={p.k} novalidate>
+            {p.steps.map((s, i) => (
+              <fieldset class="step" data-title={s.title} data-i={i} style="border:0;padding:0;margin:0">
+                <legend class="sr-only">{s.title}</legend>
+                <div><h2>{s.title}</h2>{s.intro && <p class="muted" style="margin:6px 0 0">{s.intro}</p>}</div>
+                {s.fields.map((row) => {
+                  const fs = Array.isArray(row) ? row : [row];
+                  const html = fs.map((f) => {
+                    const id = fid(p.k, f.n);
+                    const hint = f.h ? <span class="hint">{f.h}</span> : null;
+                    if (f.t === 'radio' || f.t === 'checkbox') return (
+                      <fieldset class="field" data-required={f.req ? '1' : undefined} data-label={f.l}>
+                        <legend>{f.l} {hint}</legend>
+                        <div class="opts">{f.o!.map((o) => <label class="opt"><input type={f.t} name={f.n} value={o} required={f.t === 'radio' && f.req} /><span>{o}</span></label>)}</div>
+                        <span class="err">{f.t === 'radio' ? 'Seleziona una risposta.' : 'Seleziona almeno una voce.'}</span>
+                      </fieldset>
+                    );
+                    if (f.t === 'select') return (
+                      <div class="field" data-label={f.l}><label for={id}>{f.l} {hint}</label>
+                        <select id={id} name={f.n} required={f.req}><option value="">Seleziona</option>{f.o!.map((o) => <option>{o}</option>)}</select>
+                        <span class="err">Seleziona una risposta.</span></div>
+                    );
+                    if (f.t === 'textarea') return (
+                      <div class="field" data-label={f.l}><label for={id}>{f.l} {hint}</label>
+                        <textarea id={id} name={f.n} rows="4" required={f.req} maxlength={f.max} placeholder={f.ph}></textarea>
+                        <span class="err">Questo campo è necessario.</span></div>
+                    );
+                    return (
+                      <div class="field" data-label={f.l}><label for={id}>{f.l} {hint}</label>
+                        <input id={id} name={f.n} type={f.t} required={f.req} autocomplete={f.ac} placeholder={f.ph} />
+                        <span class="err">{f.t === 'email' ? 'Inserisci un indirizzo email valido.' : f.t === 'url' ? "Inserisci un link completo, che inizi con https://" : 'Questo campo è necessario.'}</span></div>
+                    );
+                  });
+                  return fs.length > 1 ? <div class="form-row">{html}</div> : html;
+                })}
+              </fieldset>
+            ))}
+            <fieldset class="step" data-title="Riepilogo e invio" data-i={p.steps.length} style="border:0;padding:0;margin:0">
+              <legend class="sr-only">Riepilogo e invio</legend>
+              <div><h2>Controlla e invia</h2><p class="muted" style="margin:6px 0 0">Questa è la scheda che arriverà a SulSerio. Puoi modificare ogni sezione.</p></div>
+              <div class="summary"></div>
+              <div class="hp" aria-hidden="true"><label>Lascia vuoto <input type="text" name="sito_web" tabindex="-1" autocomplete="off" /></label></div>
+              <div class="field"><label class="consent"><input type="checkbox" name="privacy" value="si" required /><span>Ho letto l'<a href="/privacy/" target="_blank">informativa privacy</a> e acconsento al trattamento dei dati per la valutazione del progetto.</span></label><span class="err">Il consenso è necessario per inviare la scheda.</span></div>
+              <div class="form-msg" role="status" aria-live="polite"></div>
+            </fieldset>
+            <div class="step-nav">
+              <button type="button" class="btn btn--ghost wz-prev">Indietro</button>
+              <button type="button" class="btn btn--blu wz-next">Avanti <Icon name="arrow" /></button>
+              <button type="submit" class="btn btn--primary wz-send" hidden>Invia la scheda <Icon name="arrow" /></button>
+            </div>
+          </form>
+          <div class="done" hidden>
+            <div class="done__icon"><Icon name="check" /></div>
+            <h2>Scheda ricevuta</h2>
+            <p class="lead" style="margin-inline:auto">Un socio di SulSerio la legge e ti risponde entro pochi giorni lavorativi. Se il progetto è in linea, ti proponiamo un incontro.</p>
+            <p class="small muted wz-preview-note" hidden>Anteprima: invio simulato. Online la scheda arriva via email a SulSerio con la classificazione interna.</p>
+            <div class="btn-row" style="justify-content:center;margin-top:20px"><button type="button" class="btn btn--ghost wz-copy">Copia la scheda</button><a class="btn btn--blu" href="/portfolio/">Guarda il portfolio</a></div>
+          </div>
+        </div>
+      ))}
+
+      <p class="note" style="margin-top:28px">Le risposte restano riservate e sono lette solo dai soci di SulSerio. Mentre compili, la bozza resta salvata su questo dispositivo.</p>
+    </div>
+  </section>
+
+  <script is:inline src="/js/forms.js" data-endpoint={SITE.formEndpoint} data-preview={PREVIEW ? '1' : '0'}></script>
+  <script is:inline src="/js/prevalutazione.js"></script>
+</Base>
