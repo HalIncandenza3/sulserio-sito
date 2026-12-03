@@ -1,0 +1,20 @@
+---
+// Parete loghi di soci e partner: ogni logo rimanda al sito aziendale.
+// Se il logo non è ancora disponibile (campo "logo" vuoto) si mostra il nome.
+import { getCollection } from 'astro:content';
+const partner = (await getCollection('partner')).sort((a, b) => a.data.ordine - b.data.ordine);
+---
+<ul class="logos">
+  {partner.map((p) => {
+    const d = p.data;
+    const inner = d.logo ? <img src={d.logo} alt={d.nome} loading="lazy" /> : <span class="logos__name">{d.nome}</span>;
+    const ext = d.url?.startsWith('http');
+    return (
+      <li>
+        {d.url
+          ? <a href={d.url} title={`${d.nome} · ${d.ruolo}`} {...(ext ? { rel: 'noopener', target: '_blank' } : {})}>{inner}{ext && <span class="sr-only"> (sito esterno)</span>}</a>
+          : <span class="logos__tile" title={`${d.nome} · ${d.ruolo}`}>{inner}</span>}
+      </li>
+    );
+  })}
+</ul>

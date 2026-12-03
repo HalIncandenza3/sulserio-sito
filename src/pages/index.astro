@@ -1,17 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import StartupCard from '../components/StartupCard.astro';
 import MediaList from '../components/MediaList.astro';
 import CtaFinal from '../components/CtaFinal.astro';
+import LogoWall from '../components/LogoWall.astro';
 import { getCollection } from 'astro:content';
-import { NUMERI } from '../config';
+import { NUMERI, RISULTATI } from '../config';
 
-const startup = (await getCollection('startup')).sort((a, b) => a.data.ordine - b.data.ordine);
 const media = (await getCollection('media')).sort((a, b) => +b.data.data - +a.data.data).slice(0, 4);
-const partner = (await getCollection('partner')).sort((a, b) => a.data.ordine - b.data.ordine);
 const evento = (await getCollection('eventi')).find((e) => e.id === 'mondoinnovazione-2026');
-const lev = startup.find((s) => s.id === 'levitology');
 
 const linee = [
   { icon: 'rocket', t: 'Startup innovative', d: "Dalla validazione dell'idea alla costituzione, fino al fundraising e all'ingresso dell'incubatore nel capitale.", href: '/startup/' },
@@ -49,11 +46,11 @@ const percorso = [
         </div>
       </div>
         <div class="deck" aria-label="Anteprima dell'Investment Book">
-          <div class="deck__head"><strong>Investment Book</strong><span>Portfolio SulSerio</span></div>
-          {lev && (
-            <a class="sheet" href={`/portfolio/${lev.id}/`} style="display:block;text-decoration:none">
-              <div class="sheet__top"><span class="sheet__name">{lev.data.nome}</span><span class="pill pill--in-raccolta">In raccolta</span></div>
-              <div class="sheet__meta">{lev.data.settore} · {lev.data.riconoscimenti[0]}</div>
+          <div class="deck__head"><strong>Risultati SulSerio</strong><span>Portfolio e MondoInnovazione</span></div>
+          {evento && (
+            <a class="sheet" href={`/eventi/${evento.id}/`} style="display:block;text-decoration:none">
+              <div class="sheet__top"><span class="sheet__name">Levitology</span><span class="pill pill--in-raccolta">1ª classificata</span></div>
+              <div class="sheet__meta">Levitazione magnetica per retail ed eventi · vincitrice di MondoInnovazione 2026, giuria e pubblico</div>
             </a>
           )}
           <div class="sheet">
@@ -64,7 +61,7 @@ const percorso = [
             <div class="sheet__top"><span class="sheet__fig num">1 M€</span><span class="pill pill--incubata">Post-money</span></div>
             <div class="sheet__meta">Valutazione raggiunta a sei mesi dalla prima edizione di MondoInnovazione.</div>
           </div>
-          <a class="deck__foot arrow-link" href="/portfolio/#investment-book">Apri l'Investment Book <Icon name="arrow" /></a>
+          <a class="deck__foot arrow-link" href="/accesso/">Accedi al portfolio <Icon name="arrow" /></a>
         </div>
     </div>
   </section>
@@ -132,13 +129,23 @@ const percorso = [
       <div class="sec-head">
         <div>
           <span class="kicker">Portfolio</span>
-          <h2 id="port-t">Risultati consultabili e verificabili</h2>
-          <p class="lead">Track record e Investment Book in un unico posto: ogni startup con la sua scheda, il suo stato e i suoi traguardi.</p>
+          <h2 id="port-t">Risultati concreti, schede riservate</h2>
+          <p class="lead">Track record e Investment Book in un unico posto: ogni startup con la sua scheda, il suo stato e i suoi traguardi. Il portfolio è consultabile dagli utenti registrati.</p>
         </div>
-        <a class="arrow-link" href="/portfolio/">Tutto il portfolio <Icon name="arrow" /></a>
       </div>
-      <div class="g3">
-        {startup.slice(0, 3).map((s) => <StartupCard s={s} />)}
+      <div class="results" style="margin-bottom:20px">
+        {RISULTATI.map((r) => <div class="result"><b class="num">{r.v}</b><p>{r.d}</p></div>)}
+      </div>
+      <div class="gate">
+        <div class="gate__icon"><Icon name="lock" /></div>
+        <div>
+          <h3>Consulta il portfolio completo</h3>
+          <p class="muted">Registrazione gratuita, accesso immediato alle schede delle startup e all'Investment Book.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--blu" href="/investitori/#registrazione">Registrati</a>
+          <a class="btn btn--ghost" href="/accesso/">Accedi</a>
+        </div>
       </div>
     </div>
   </section>
@@ -197,19 +204,8 @@ const percorso = [
 
   <section class="band" aria-labelledby="rete-t">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="kicker">Rete ed ecosistema</span>
-          <h2 id="rete-t">Soci e partner che lavorano con noi</h2>
-        </div>
-        <a class="arrow-link" href="/incubatore/#rete">Conosci la rete <Icon name="arrow" /></a>
-      </div>
-      <div class="wall">
-        {partner.map((p) => p.data.url
-          ? <a href={p.data.url} rel="noopener" target="_blank">{p.data.logo ? <img src={p.data.logo} alt={p.data.nome} loading="lazy" /> : <b>{p.data.nome}</b>}<span>{p.data.ruolo}</span></a>
-          : <div>{p.data.logo ? <img src={p.data.logo} alt={p.data.nome} loading="lazy" /> : <b>{p.data.nome}</b>}<span>{p.data.ruolo}</span></div>
-        )}
-      </div>
+      <div class="sec-head"><div><span class="kicker">Rete ed ecosistema</span><h2 id="rete-t">Soci e partner</h2></div></div>
+      <LogoWall />
     </div>
   </section>
 

@@ -24,7 +24,7 @@ const fatti = [
 ].filter((f) => f[1]);
 const schema = { '@context': 'https://schema.org', '@type': 'Organization', name: d.nome, description: d.sintesi, ...(d.sito ? { url: d.sito } : {}) };
 ---
-<Base title={`${d.nome} · ${d.stato === 'in-raccolta' ? 'Investment Book' : 'Portfolio'}`} description={`${d.nome}: ${d.sintesi}`} schema={schema}>
+<Base riservato title={`${d.nome} · ${d.stato === 'in-raccolta' ? 'Investment Book' : 'Portfolio'}`} description={`${d.nome}: ${d.sintesi}`} schema={schema}>
   <PageHero title={d.nome} lead={d.sintesi} crumbs={[{ label: 'Portfolio', href: '/portfolio/' }, { label: d.nome }]}>
     <div class="btn-row" style="margin-top:22px;align-items:center">
       <span class={`pill pill--${d.stato}`} style={d.stato === 'incubata' ? 'background:#fff' : ''}>{STATI[d.stato]}</span>
@@ -59,11 +59,11 @@ const schema = { '@context': 'https://schema.org', '@type': 'Organization', name
       <aside class="aside-box">
         {d.stato === 'in-raccolta' ? (
           <>
-            <h3>Sei un investitore?</h3>
-            <p class="muted">La scheda completa — numeri, piano, condizioni del round — è riservata agli investitori registrati.</p>
+            <h3>Vuoi approfondire?</h3>
+            <p class="muted">Per un incontro con i founder o con i soci di SulSerio, scrivici indicando il nome della startup.</p>
             {d.campagna && <p><strong>Campagna su {d.campagna.piattaforma}:</strong> {d.campagna.stato}</p>}
             <div class="btn-row">
-              <a class="btn btn--blu" href="/investitori/#registrazione">Richiedi la scheda completa</a>
+              <a class="btn btn--blu" href="/contatti/">Contatta SulSerio</a>
               {d.campagna && <a class="btn btn--ghost" href={d.campagna.url} rel="noopener" target="_blank">Vai al portale <Icon name="ext" /></a>}
             </div>
           </>

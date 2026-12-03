@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import CtaFinal from '../components/CtaFinal.astro';
+import LogoWall from '../components/LogoWall.astro';
 import { getCollection } from 'astro:content';
 import { SEDI } from '../config';
 
@@ -12,7 +13,6 @@ const gruppi = [
   { k: 'consulenti', t: 'Consulenti' },
   { k: 'mentor', t: 'Mentor' },
 ].map((g) => ({ ...g, persone: team.filter((p) => p.data.gruppo === g.k) })).filter((g) => g.persone.length);
-const partner = (await getCollection('partner')).sort((a, b) => a.data.ordine - b.data.ordine);
 const iniziali = (n: string) => n.split(' ').filter((w) => /^[A-ZÀ-Ý]/.test(w) && w.length > 2).slice(0, 2).map((w) => w[0]).join('');
 
 const metodo = [
@@ -25,7 +25,7 @@ const metodo = [
 ];
 ---
 <Base title="L'incubatore" description="SulSerio Farm: incubatore certificato MIMIT nato a Seriate nel 2022. Soci fondatori, metodo, certificazione e rete di partner per startup e PMI del Nord Italia.">
-  <PageHero title="Un laboratorio d'impresa che ragiona da investitore" lead="Nato a Seriate nel dicembre 2022 da un gruppo di imprenditori e consulenti, SulSerio Farm accompagna startup innovative e PMI verso il capitale. Dal 2025 è incubatore certificato." crumbs={[{ label: "L'incubatore" }]} />
+  <PageHero title="Un laboratorio d'impresa che ragiona da investitore" lead="Nato a Seriate nel dicembre 2022 da un gruppo di imprenditori, SulSerio Farm accompagna startup innovative e PMI verso il capitale. Dal 2025 è incubatore certificato." crumbs={[{ label: "L'incubatore" }]} />
 
   <section class="band" aria-labelledby="storia-t">
     <div class="wrap split">
@@ -35,7 +35,7 @@ const metodo = [
       </div>
       <div class="prose">
         <p class="lead" style="color:var(--ink)">L'idea nasce visitando un'ex industria tessile di Seriate. Il primo pensiero era un coworking; la scelta è stata più coraggiosa: un incubatore con laboratorio d'impresa, un luogo capace di generare valore e non solo spazi.</p>
-        <p>Il progetto prende forma per iniziativa di Claudio Gualdi attraverso Devon, Andrea Marcarelli con PMI Advisor, Gianluigi Viganò (Linking), Ivo A. Nardella (gruppo Tecniche Nuove) e Roberto Massimo Caboni (Valleo). Imprenditori di settori diversi, uniti da un'idea precisa: le startup di oggi saranno le imprese di domani, ma servono servizi ad alto valore aggiunto e accesso reale ai capitali.</p>
+        <p>Il progetto prende forma per iniziativa di Claudio Gualdi (Devon), Andrea Marcarelli (PMI Advisor), Gianluigi Viganò (Linking), Ivo A. Nardella (gruppo Tecniche Nuove) e Roberto Massimo Caboni (Valleo). Imprenditori di settori diversi, uniti da un'idea precisa: le startup di oggi saranno le imprese di domani, ma servono servizi ad alto valore aggiunto e accesso reale ai capitali.</p>
         <p>Oggi SulSerio lavora da Seriate, Albiate e Milano e segue progetti in tutto il Nord Italia. Il punto di forza resta lo stesso: mettere in relazione startup e imprese esistenti.</p>
       </div>
     </div>
@@ -52,8 +52,8 @@ const metodo = [
         </div>
       </div>
       <div class="g3">
-        <div class="card"><div class="card__icon"><Icon name="rocket" /></div><h3>Per le startup</h3><p class="muted">Un percorso con un soggetto riconosciuto dal Ministero: più credibilità davanti a investitori, banche e partner.</p></div>
-        <div class="card"><div class="card__icon"><Icon name="coins" /></div><h3>Per gli investitori</h3><p class="muted">Progetti selezionati e seguiti da una struttura verificata, con un focus esplicito sul fundraising.</p></div>
+        <div class="card"><div class="card__icon"><Icon name="rocket" /></div><h3>Per le startup</h3><p class="muted">Attività e soluzioni riconosciute dal Ministero delle Imprese e del Made in Italy: più credibilità davanti a investitori, banche e partner, con un focus esplicito sul fundraising.</p></div>
+        <div class="card"><div class="card__icon"><Icon name="coins" /></div><h3>Per gli investitori</h3><p class="muted">Progetti selezionati e seguiti da una struttura verificata, con un'attenzione centrata sulla sostenibilità finanziaria dei progetti.</p></div>
         <div class="card"><div class="card__icon"><Icon name="seal" /></div><h3>Per il territorio</h3><p class="muted">Un punto di riferimento per chi vuole trasformare un'idea in impresa in Lombardia e nel Nord Italia.</p></div>
       </div>
     </div>
@@ -92,13 +92,8 @@ const metodo = [
 
   <section class="band" id="rete" aria-labelledby="rete-t">
     <div class="wrap">
-      <div class="sec-head"><div><span class="kicker">Rete ed ecosistema</span><h2 id="rete-t">Una rete che lavora tutto l'anno</h2><p class="lead">Soci industriali, piattaforme di finanza alternativa, una community di imprese e un evento dedicato agli investitori.</p></div></div>
-      <div class="wall" style="margin-bottom:clamp(40px,5vw,64px)">
-        {partner.map((p) => p.data.url
-          ? <a href={p.data.url} rel="noopener" target="_blank">{p.data.logo ? <img src={p.data.logo} alt={p.data.nome} loading="lazy" /> : <b>{p.data.nome}</b>}<span>{p.data.ruolo}</span></a>
-          : <div>{p.data.logo ? <img src={p.data.logo} alt={p.data.nome} loading="lazy" /> : <b>{p.data.nome}</b>}<span>{p.data.ruolo}</span></div>
-        )}
-      </div>
+      <div class="sec-head"><div><span class="kicker">Rete ed ecosistema</span><h2 id="rete-t">Soci e partner</h2></div></div>
+      <div style="margin-bottom:clamp(40px,5vw,64px)"><LogoWall /></div>
       <h3 id="sedi">Le sedi</h3>
       <div class="g3">
         {SEDI.map((s) => (

@@ -9,6 +9,6 @@ export default defineConfig({
   // Produzione: URL "puliti" (/portfolio/). Anteprima: file .html con link relativi.
   build: { format: PREVIEW ? 'file' : 'directory', inlineStylesheets: 'never', assets: PREVIEW ? 'assets' : '_astro' },
   trailingSlash: 'ignore',
-  integrations: PREVIEW ? [] : [sitemap({ filter: (p) => !p.includes('/404') })],
+  integrations: PREVIEW ? [] : [sitemap({ filter: (p) => !p.includes('/404') && !p.includes('/portfolio') })],
   devToolbar: { enabled: false },
 });

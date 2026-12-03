@@ -3,8 +3,9 @@ export const PREVIEW = process.env.PREVIEW === '1';
 
 export const SITE = {
   nome: 'SulSerio Farm',
-  ragioneSociale: 'Sul Serio Farm S.r.l.',
-  piva: '', // inserire la Partita IVA: viene mostrata nel footer quando compilata
+  ragioneSociale: 'SulSerio Farm S.r.l.',
+  piva: '04643840160',
+  rea: 'BG-478458',
   email: 'info@sulseriofarm.it',
   telefono: '', // opzionale
   linkedin: 'https://www.linkedin.com/company/sulserio-farm/',
@@ -13,6 +14,7 @@ export const SITE = {
     "Incubatore certificato MIMIT e laboratorio d'impresa con sede a Seriate (BG). Fundraising, equity e finanza agevolata per startup innovative e PMI del Nord Italia.",
   // Endpoint dei moduli (prevalutazione, contatti, investitori). Vedi public/api/invia.php
   formEndpoint: '/api/invia.php',
+  accessoEndpoint: '/api/accesso.php', // link di accesso al portfolio per chi è già registrato
 };
 
 export const SEDI = [
@@ -51,3 +53,10 @@ export const STATI: Record<string, string> = {
   'round-chiuso': 'Round chiuso',
   'alumni': 'Alumni',
 };
+
+// Risultati verificabili mostrati in home e nel portfolio
+export const RISULTATI = [
+  { v: '100k + 400k €', d: 'Due aumenti di capitale firmati nello stesso giorno, per il 26,5%.' },
+  { v: '1 M€', d: 'Valutazione post-money raggiunta da una startup a sei mesi dalla prima edizione di MondoInnovazione.' },
+  { v: '11', d: 'Startup ospitate al momento della certificazione MIMIT, nel 2025.' },
+];

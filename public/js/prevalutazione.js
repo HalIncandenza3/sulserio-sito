@@ -12,6 +12,14 @@
   function load(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
 
   /* ---------- Classificazione interna ---------- */
+  var currentForm = null;
+  function interessiAlti() {
+    if (!currentForm) return [];
+    return [].filter.call(currentForm.querySelectorAll('.scale'), function (r) {
+      var c = r.querySelector('input:checked'); return c && +c.value >= 4;
+    }).map(function (r) { return r.dataset.label; });
+  }
+
   var SCORE = {
     startup: function (d) {
       var s = 0;
@@ -21,16 +29,15 @@
       s += Math.min(arr(d.competenze).length, 4);
       s += { 'Prototipo': 1, 'MVP o progetto pilota': 2, 'Primi clienti paganti': 3, 'Ricavi ricorrenti': 4 }[d.stadio] || 0;
       var ev = arr(d.evidenze).filter(function (x) { return x.indexOf('Nessun') !== 0; });
-      var inn = arr(d.innovazione).filter(function (x) { return x.indexOf('Nessun') !== 0; });
-      s += Math.min(ev.length, 3) + Math.min(inn.length, 3);
+      s += Math.min(ev.length, 3);
       s += { 'Fino a 10.000 €': 1, '10.000 – 50.000 €': 2, 'Oltre 50.000 €': 3 }[d.capitale_founder] || 0;
       s += { "Sì, anche all'incubatore": 3, 'Sì, a investitori esterni': 2 }[d.equity] || 0;
       s += { 'Contatti in corso': 1, 'Impegni o term sheet ricevuti': 3 }[d.investitori] || 0;
       var note = [];
-      note.push(inn.length ? 'Requisiti startup innovativa: probabili (' + inn.join(', ') + ')' : 'Requisiti startup innovativa: da verificare');
       if (d.equity === "Sì, anche all'incubatore") note.push("Aperta all'ingresso dell'incubatore nel capitale");
       if (d.impegno === 'Tutti part-time') note.push('Nessun socio a tempo pieno');
-      return { punteggio: s, massimo: 32, priorita: s >= 20 ? 'A' : s >= 12 ? 'B' : 'C', note: note };
+      var alti = interessiAlti(); if (alti.length) note.push('Interesse alto (4–5) per: ' + alti.join('; '));
+      return { punteggio: s, massimo: 29, priorita: s >= 18 ? 'A' : s >= 11 ? 'B' : 'C', note: note };
     },
     pmi: function (d) {
       var s = 0;
@@ -39,6 +46,8 @@
       s += { '5 – 10': 1, '10 – 25': 2, 'Oltre 25': 2 }[d.anni] || 0;
       var note = [];
       if (d.advisor === 'Sì') note.push('Altri advisor già coinvolti');
+      var crit = arr(d.situazione).filter(function (x) { return /Centrale Rischi|Erario|Debiti da rateizzare|Assenza di ricavi/.test(x); });
+      if (crit.length) note.push('Da approfondire: ' + crit.join(', '));
       return { punteggio: s, massimo: 11, priorita: s >= 8 ? 'A' : s >= 5 ? 'B' : 'C', note: note };
     },
   };
@@ -74,14 +83,14 @@
     function scheda() {
       return steps.slice(0, -1).map(function (s, j) {
         var campi = [];
-        s.querySelectorAll('.field[data-label]').forEach(function (f) {
+        s.querySelectorAll('.field[data-label], .scale[data-label]').forEach(function (f) {
           var v;
-          if (f.tagName === 'FIELDSET') {
+          if (f.querySelector('input[type=radio], input[type=checkbox]')) {
             v = [].map.call(f.querySelectorAll('input:checked'), function (x) { return x.value; }).join(', ');
           } else {
             var el = f.querySelector('input, select, textarea'); v = el ? el.value.trim() : '';
           }
-          if (v) campi.push({ label: f.dataset.label, valore: v });
+          if (v) campi.push({ label: f.dataset.label, valore: v + (f.dataset.suffix || '') });
         });
         return { sezione: s.dataset.title, passo: j, campi: campi };
       });
@@ -126,8 +135,16 @@
       i = Math.min(s.step || 0, steps.length - 1);
     }
 
+    function marcaScale() { form.querySelectorAll('.scale').forEach(function (r) { r.classList.toggle('has-value', !!r.querySelector('input:checked')); }); }
+    form.querySelectorAll('.scale__clear').forEach(function (b) {
+      b.addEventListener('click', function () {
+        b.closest('.scale').querySelectorAll('input').forEach(function (x) { x.checked = false; });
+        marcaScale(); save();
+      });
+    });
     form.addEventListener('change', function (e) {
       var t = e.target;
+      if (t.closest('.scale')) marcaScale();
       // "Nessuno/Nessuna" esclude le altre voci, e viceversa
       if (t.type === 'checkbox' && t.name !== 'privacy') {
         var group = form.querySelectorAll('input[name="' + t.name + '"]');
@@ -152,6 +169,7 @@
       var m = steps[i].querySelector('.form-msg');
       if (!SSForms.validate(steps[i])) { m.className = 'form-msg ko'; m.textContent = 'Serve il consenso privacy per inviare la scheda.'; return; }
       var d = SSForms.collect(form);
+      currentForm = form;
       var cl = SCORE[k](d);
       var payload = Object.assign({}, d, {
         percorso: k,
@@ -184,6 +202,7 @@
     });
 
     restore();
+    marcaScale();
     show(i, false);
     return { el: w };
   }

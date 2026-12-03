@@ -1,0 +1,8 @@
+# Area riservata: ogni richiesta al portfolio passa dal controllo di accesso
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^ /api/gate.php [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+  Require all denied
+</IfModule>

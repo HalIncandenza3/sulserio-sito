@@ -15,12 +15,25 @@ Sito statico (Astro 5) dell'incubatore certificato SulSerio Farm. Risponde alla 
 
 1. `npm run build`
 2. Caricare **tutto** il contenuto di `dist/` nella web root (Apache con PHP 8): include `.htaccess` e `api/`.
-3. Controllare `api/config.php`: destinatari per modulo, mittente `noreply@sulseriofarm.it` (deve esistere sul dominio), cartella archivio.
+3. Controllare `api/config.php`: destinatari per modulo, mittente `noreply@sulseriofarm.it` (deve esistere sul dominio), indirizzo del sito `url_sito` (usato nei link inviati via email), cartella archivio.
 4. Verificare l'invio da `/contatti/` e `/prevalutazione/`.
 
-**Anteprima online:** a ogni modifica salvata su `main`, GitHub Actions (`.github/workflows/pages.yml`) compila `build:preview` e la pubblica su GitHub Pages, con moduli in invio simulato e pagine escluse dai motori di ricerca.
+**Anteprima online:** a ogni modifica salvata su `main`, GitHub Actions (`.github/workflows/pages.yml`) compila `build:preview` e la pubblica su GitHub Pages, con moduli in invio simulato e pagine escluse dai motori di ricerca. Nell'anteprima l'area riservata è solo simulata nel browser: la protezione vera richiede il server PHP.
 
-Il modulo `api/invia.php` riceve i dati, li invia per email a SulSerio (con classificazione interna A/B/C per la prevalutazione), manda una conferma all'utente e salva una copia JSON in `moduli-ricevuti/`, fuori dalla web root. Ha honeypot anti-bot, controllo di origine e limite di 5 invii ogni 10 minuti per IP.
+Il modulo `api/invia.php` riceve i dati, li invia per email a SulSerio (con classificazione interna A/B/C per la prevalutazione), manda una conferma all'utente e salva una copia JSON in `sulserio-dati/moduli/`, fuori dalla web root. Ha honeypot anti-bot, controllo di origine e limite di 5 invii ogni 10 minuti per IP.
+
+## Area riservata: il portfolio
+
+Il portfolio (`/portfolio/` e le schede delle startup) è visibile solo agli utenti registrati.
+
+- **Registrazione** (pagine Investitori e Accesso, cellulare obbligatorio): l'accesso è immediato, con un cookie firmato valido 365 giorni. L'elenco dei registrati è in `sulserio-dati/registrati.jsonl`.
+- **Già registrati su un altro dispositivo**: dalla pagina `/accesso/` ricevono via email un link valido 48 ore (`api/accesso.php`).
+- **Controllo**: `portfolio/.htaccess` manda ogni richiesta a `api/gate.php`, che serve la pagina solo con accesso valido. Serve Apache con `mod_rewrite`; senza, il portfolio resta bloccato.
+- **Uscita**: `/api/accesso.php?esci=1`.
+- La chiave che firma gli accessi si crea da sola in `sulserio-dati/.segreto`. Cancellandola si revocano tutti gli accessi.
+- Il portfolio è escluso da sitemap e motori di ricerca.
+
+Test in locale con PHP: `npm run build && php -S localhost:8080 -t dist tests/router.php`.
 
 ## Il sito come ente vivo: come aggiornarlo
 
@@ -32,9 +45,9 @@ Il modulo `api/invia.php` riceve i dati, li invia per email a SulSerio (con clas
 | **Evento** | nuovo file in `src/content/eventi/` con `stato: in-programma`; a evento concluso: `stato: concluso`, numeri, podio, resoconto. |
 | **Articolo, intervista, post LinkedIn** | una voce in `src/content/media.json` (`tipo`: stampa, contributo, evento, fiera). |
 | **Nuovo consulente o mentor** | una voce in `src/content/team.json` con `gruppo: consulenti` o `mentor`; foto in `public/img/team/`. |
-| **Nuovo partner** | una voce in `src/content/partner.json`; logo facoltativo in `public/img/partner/`. |
+| **Nuovo partner** | una voce in `src/content/partner.json` con `url` (sito aziendale o pagina interna). Il logo va in `public/img/partner/` e si indica nel campo `logo`; senza logo compare il nome. |
 | **Numeri in home, contatti, sedi, P.IVA** | `src/config.ts`. |
-| **Domande della prevalutazione** | array `startup` e `pmi` in `src/pages/prevalutazione.astro`: riepilogo, invio e validazione si adeguano da soli. |
+| **Domande della prevalutazione** | array `startup`, `pmi` e `CONSULENZE` in `src/pages/prevalutazione.astro`: riepilogo, invio e validazione si adeguano da soli. |
 
 Dopo ogni modifica: `npm run build` e ricaricare `dist/`. Con un repository GitHub e il deploy automatico, basta salvare il file.
 

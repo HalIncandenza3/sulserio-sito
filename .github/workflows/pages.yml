@@ -29,7 +29,8 @@ jobs:
       - run: npm run build:preview
       - name: Adatta a GitHub Pages
         run: |
-          rm -rf dist-preview/api dist-preview/.htaccess
+          rm -rf dist-preview/api dist-preview/tests
+          find dist-preview -name '.htaccess' -delete
           find dist-preview -name '*.html' -exec sed -i 's#<head>#<head><meta name="robots" content="noindex, nofollow">#' {} +
           touch dist-preview/.nojekyll
       - uses: actions/upload-pages-artifact@v4

@@ -1,12 +1,71 @@
 [
-  { "id": "tecniche-nuove", "nome": "Tecniche Nuove", "ruolo": "Socio fondatore · editoria ed eventi", "url": "https://www.tecnichenuove.com/", "ordine": 1 },
-  { "id": "circuito-linx", "nome": "Circuito Linx", "ruolo": "Rete di oltre 1.500 imprese · credito commerciale a tasso zero", "ordine": 2 },
-  { "id": "entera", "nome": "Entera", "ruolo": "Equity crowdfunding (già CrowdFundMe)", "url": "https://www.crowdfundme.it/", "ordine": 3 },
-  { "id": "smart-capital", "nome": "Smart Capital", "ruolo": "Partner finanziario", "ordine": 4 },
-  { "id": "mondoinnovazione", "nome": "MondoInnovazione", "ruolo": "L'evento startup–investitori di SulSerio", "ordine": 5 },
-  { "id": "linking", "nome": "Linking", "ruolo": "Socio fondatore · gestione amministrativa ed ESG per PMI", "url": "https://www.linking.eu/", "ordine": 6 },
-  { "id": "devon", "nome": "Devon", "ruolo": "Socio fondatore", "ordine": 7 },
-  { "id": "pmi-advisor", "nome": "PMI Advisor", "ruolo": "Socio fondatore · advisory per PMI", "ordine": 8 },
-  { "id": "valleo", "nome": "Valleo", "ruolo": "Socio fondatore · telecomunicazioni", "ordine": 9 },
-  { "id": "marshyellow", "nome": "Marshyellow", "ruolo": "Partner", "url": "https://marshyellow.net/", "ordine": 10 }
+  {
+    "id": "tecniche-nuove",
+    "nome": "Tecniche Nuove",
+    "ruolo": "Socio fondatore · editoria ed eventi",
+    "url": "https://www.tecnichenuove.com/",
+    "ordine": 1
+  },
+  {
+    "id": "circuito-linx",
+    "nome": "Circuito Linx",
+    "ruolo": "Moneta complementare · circuito lombardo di 1.500 imprese",
+    "ordine": 2,
+    "url": "https://circuitolinx.net/"
+  },
+  {
+    "id": "entera",
+    "nome": "Entera",
+    "ruolo": "Equity crowdfunding (già CrowdFundMe)",
+    "url": "https://www.entera-group.it/",
+    "ordine": 3
+  },
+  {
+    "id": "smart-capital",
+    "nome": "Smart Capital",
+    "ruolo": "Partner finanziario",
+    "ordine": 4,
+    "url": "https://www.smart-capital.it/"
+  },
+  {
+    "id": "mondoinnovazione",
+    "nome": "MondoInnovazione",
+    "ruolo": "L'evento startup–investitori di SulSerio",
+    "ordine": 5,
+    "url": "/eventi/mondoinnovazione-2026/"
+  },
+  {
+    "id": "linking",
+    "nome": "Linking",
+    "ruolo": "Socio fondatore · gestione amministrativa ed ESG per PMI",
+    "url": "https://www.linking.eu/",
+    "ordine": 6
+  },
+  {
+    "id": "devon",
+    "nome": "Devon",
+    "ruolo": "Socio fondatore",
+    "ordine": 7,
+    "url": "/eventi/mondoinnovazione-2026/"
+  },
+  {
+    "id": "pmi-advisor",
+    "nome": "PMI Advisor",
+    "ruolo": "Socio fondatore · advisory per PMI",
+    "ordine": 8
+  },
+  {
+    "id": "valleo",
+    "nome": "Valleo",
+    "ruolo": "Socio fondatore · telecomunicazioni",
+    "ordine": 9,
+    "url": "/eventi/mondoinnovazione-2026/"
+  },
+  {
+    "id": "marshyellow",
+    "nome": "Marshyellow",
+    "ruolo": "Partner",
+    "url": "https://marshyellow.net/",
+    "ordine": 10
+  }
 ]

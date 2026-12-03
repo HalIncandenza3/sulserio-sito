@@ -1,0 +1,8 @@
+---
+import { PREVIEW } from '../config';
+---
+<p class="esci">Area riservata agli utenti registrati ·
+  {PREVIEW
+    ? <button type="button" class="linkbtn" onclick="try{localStorage.removeItem('ssf_acc');sessionStorage.removeItem('ssf_acc')}catch(e){};location.reload()">Esci</button>
+    : <a href="/api/accesso.php?esci=1">Esci</a>}
+</p>

@@ -4,6 +4,7 @@
  * Riceve JSON in POST, valida, invia email formattata a SulSerio e (opzionale) conferma all'utente.
  */
 declare(strict_types=1);
+require __DIR__ . '/lib.php';
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
@@ -20,13 +21,9 @@ function h(string $v): string { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8')
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') rispondi(405, ['ok' => false, 'error' => 'Metodo non consentito.']);
 
 // Stessa origine
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-$origin_host = $origin !== '' ? (parse_url($origin, PHP_URL_HOST) ?? '') . (parse_url($origin, PHP_URL_PORT) ? ':' . parse_url($origin, PHP_URL_PORT) : '') : '';
-if ($origin !== '' && strcasecmp($origin_host, (string)($_SERVER['HTTP_HOST'] ?? '')) !== 0) {
-    rispondi(403, ['ok' => false, 'error' => 'Origine non consentita.']);
-}
+if (!ssf_stessa_origine()) rispondi(403, ['ok' => false, 'error' => 'Origine non consentita.']);
 
-$cfg = require __DIR__ . '/config.php';
+$cfg = ssf_cfg();
 $raw = file_get_contents('php://input', false, null, 0, 65536) ?: '';
 $d = json_decode($raw, true);
 if (!is_array($d)) rispondi(400, ['ok' => false, 'error' => 'Richiesta non valida.']);
@@ -35,12 +32,7 @@ if (!is_array($d)) rispondi(400, ['ok' => false, 'error' => 'Richiesta non valid
 if (!empty($d['sito_web'])) rispondi(200, ['ok' => true]);
 
 // Limite invii per IP
-$ip = $_SERVER['REMOTE_ADDR'] ?? '0';
-$rl = sys_get_temp_dir() . '/ssf_rl_' . hash('sha256', $ip);
-$now = time();
-$hits = array_filter(json_decode(@file_get_contents($rl) ?: '[]', true) ?: [], fn($t) => $t > $now - $cfg['finestra_secondi']);
-if (count($hits) >= $cfg['max_invii']) rispondi(429, ['ok' => false, 'error' => 'Troppi invii ravvicinati. Riprova tra qualche minuto.']);
-$hits[] = $now; @file_put_contents($rl, json_encode(array_values($hits)), LOCK_EX);
+if (!ssf_limite('invia')) rispondi(429, ['ok' => false, 'error' => 'Troppi invii ravvicinati. Riprova tra qualche minuto.']);
 
 $modulo = pulisci($d['modulo'] ?? '', 40);
 if (!isset($cfg['destinatari'][$modulo])) rispondi(400, ['ok' => false, 'error' => 'Modulo sconosciuto.']);
@@ -48,6 +40,9 @@ $email = filter_var(pulisci($d['email'] ?? '', 200), FILTER_VALIDATE_EMAIL);
 $nome = pulisci($d['nome'] ?? '', 120);
 if (!$email || $nome === '') rispondi(422, ['ok' => false, 'error' => 'Nome ed email sono obbligatori.']);
 if (($d['privacy'] ?? '') !== 'si') rispondi(422, ['ok' => false, 'error' => 'Serve il consenso privacy.']);
+if ($modulo === 'investitore' && !preg_match('/^[0-9 +().\-]{8,}$/', pulisci($d['telefono'] ?? '', 40))) {
+    rispondi(422, ['ok' => false, 'error' => 'Inserisci un numero di cellulare valido.']);
+}
 
 // Corpo email
 $titoli = [
@@ -106,14 +101,26 @@ if (!empty($cfg['archivio'])) {
 
 if (!$sent) rispondi(500, ['ok' => false, 'error' => 'Invio non riuscito. Scrivi a info@sulseriofarm.it.']);
 
+// Registrazione: accesso immediato al portfolio
+$accesso = false;
+if ($modulo === 'investitore') {
+    if (!ssf_registrato($email)) {
+        ssf_registra(['email' => $email, 'nome' => $nome, 'telefono' => pulisci($d['telefono'] ?? '', 40), 'profilo' => pulisci($d['profilo'] ?? '', 60), 'ticket' => pulisci($d['ticket'] ?? '', 60)]);
+    }
+    ssf_concedi_accesso($email);
+    $accesso = true;
+}
+
 // Conferma all'utente (senza classificazione interna)
 if (!empty($cfg['conferma_utente'])) {
     $c = '<div style="font-family:Roboto,Arial,sans-serif;color:#0f1f3a;max-width:600px"><div style="background:#164282;color:#fff;padding:18px 22px;border-bottom:6px solid #EF781A"><b style="font-size:20px">SulSerio Farm</b></div>'
-       . '<p style="padding:0 22px;margin-top:20px">Ciao ' . h($nome) . ',<br>abbiamo ricevuto la tua richiesta (' . h($titolo) . '). Un socio di SulSerio la legge e ti risponde entro pochi giorni lavorativi.</p>'
+       . '<p style="padding:0 22px;margin-top:20px">Ciao ' . h($nome) . ',<br>' . ($modulo === 'investitore'
+            ? 'la registrazione è completata: puoi consultare il portfolio di SulSerio su <a href="' . h(rtrim((string)$cfg['url_sito'], '/')) . '/portfolio/">' . h(preg_replace('#^https?://#', '', rtrim((string)$cfg['url_sito'], '/'))) . '/portfolio</a>. Ti scriveremo quando si apre un nuovo round.'
+            : 'abbiamo ricevuto la tua richiesta (' . h($titolo) . '). Un socio di SulSerio la legge e ti risponde entro pochi giorni lavorativi.') . '</p>'
        . '<p style="padding:0 22px;color:#4b5b76;font-size:13px">SulSerio Farm · Incubatore certificato · Via Libertà 29, Seriate (BG)</p></div>';
     @mail($email, '=?UTF-8?B?' . base64_encode('Abbiamo ricevuto la tua richiesta · SulSerio Farm') . '?=', $c, implode("\r\n", [
         'MIME-Version: 1.0', 'Content-Type: text/html; charset=UTF-8', 'From: ' . riga_header($cfg['mittente']),
     ]));
 }
 
-rispondi(200, ['ok' => true]);
+rispondi(200, ['ok' => true, 'accesso' => $accesso]);

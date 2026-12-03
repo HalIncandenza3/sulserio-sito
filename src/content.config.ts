@@ -81,8 +81,8 @@ const partner = defineCollection({
   schema: z.object({
     nome: z.string(),
     ruolo: z.string(),
-    url: z.string().url().optional(),
-    logo: z.string().optional(), // percorso in /public/img/partner/
+    url: z.string().optional(), // sito aziendale (https://…) oppure pagina interna (/eventi/…)
+    logo: z.string().optional(), // es. /img/partner/linking.svg — se assente si mostra il nome
     ordine: z.number().default(100),
   }),
 });

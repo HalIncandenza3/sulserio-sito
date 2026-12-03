@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import RegistrationForm from '../components/RegistrationForm.astro';
+import { SITE, PREVIEW } from '../config';
+---
+<Base title="Accesso al portfolio" description="Il portfolio delle startup di SulSerio Farm è riservato agli utenti registrati. Registrazione gratuita con accesso immediato.">
+  <PageHero title="Accesso al portfolio" lead="Schede, stato e traguardi delle startup di SulSerio sono riservati agli utenti registrati. La registrazione è gratuita e dà accesso immediato." crumbs={[{ label: 'Accesso al portfolio' }]} />
+
+  <section class="band band--tint">
+    <div class="wrap split split--rev">
+      <div class="panel">
+        <h2 style="font-size:30px">Registrati</h2>
+        <p class="muted" style="margin-top:-6px">Bastano due minuti. Dopo l'invio entri subito nel portfolio.</p>
+        <p class="form-alert" hidden>Il link di accesso non è valido o è scaduto: richiedine uno nuovo qui accanto.</p>
+        <RegistrationForm contesto="accesso" />
+      </div>
+      <aside class="aside-box">
+        <h3>Sei già registrato?</h3>
+        <p class="muted">Inserisci l'email usata per la registrazione: ti inviamo un link per entrare da questo dispositivo.</p>
+        <form class="form" data-form="accesso-link" data-endpoint={SITE.accessoEndpoint} novalidate>
+          <div class="field"><label for="al-email">Email</label><input id="al-email" name="email" type="email" autocomplete="email" required /><span class="err">Inserisci un indirizzo email valido.</span></div>
+          <div class="hp" aria-hidden="true"><label>Lascia vuoto <input type="text" name="sito_web" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="form-msg" role="status" aria-live="polite"></div>
+          <div><button class="btn btn--blu" type="submit">Inviami il link <Icon name="mail" /></button></div>
+        </form>
+        <hr style="border:0;border-top:1px solid var(--line);margin:24px 0" />
+        <p class="small muted" style="margin:0">Le schede hanno carattere informativo e non costituiscono offerta al pubblico né sollecitazione all'investimento.</p>
+      </aside>
+    </div>
+  </section>
+  <script is:inline src="/js/forms.js" data-endpoint={SITE.formEndpoint} data-preview={PREVIEW ? '1' : '0'}></script>
+  <script is:inline>
+  { try { if (new URLSearchParams(location.search).get('errore') === 'link') document.querySelector('.form-alert').hidden = false; } catch (e) {} }
+  </script>
+</Base>
